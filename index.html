@@ -20,6 +20,20 @@ a{color:#141414;text-decoration-thickness:1px;text-underline-offset:3px}
 a:hover{color:#E8461C}
 input::placeholder{color:#8A857C}
 @media (min-width:840px){.bio-print{position:sticky;top:110px}}
+.hero-band{position:relative;isolation:isolate;background:#FFFFFF}
+.hero-art{aspect-ratio:3/2;background:#F5EEE4 url('/assets/hero-painting.jpg') center/cover no-repeat}
+.hero-copy{display:flex;flex-direction:column;gap:22px}
+.hero-credit{display:none}
+.hero-paint{display:none}
+@media (min-width:840px){
+  .hero-band{background:#F5EEE4 url('/assets/canvas.jpg') 0 0/cover no-repeat;min-height:min(88vh,64vw);display:flex;align-items:center}
+  .hero-band>section{flex:1}
+  .hero-art{display:none}
+  .hero-paint{display:block;position:absolute;z-index:-2;top:0;bottom:0;left:36%;right:0;background:url('/assets/hero-painting.jpg') 20% 28%/cover no-repeat;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 22%);mask-image:linear-gradient(90deg,transparent 0,#000 22%)}
+  .hero-copy{width:min(40%,540px)}
+  .hero-copy h1{font-size:clamp(44px,5.2vw,84px)!important}
+  .hero-credit{display:block;position:absolute;right:clamp(20px,4vw,48px);bottom:22px}
+}
 </style>
 </helmet>
 
@@ -67,14 +81,16 @@ input::placeholder{color:#8A857C}
 </header>
 
 <main id="top">
-<div style="background:#F5EEE4 url('/assets/canvas.jpg') center/cover no-repeat;position:relative;isolation:isolate">
-  <div aria-hidden="true" style="position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,.18) 0,rgba(255,255,255,.18) calc(100% - 140px),#FFFFFF 100%)"></div>
+<div class="hero-band">
+  <div aria-hidden="true" style="position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,transparent 0,transparent calc(100% - 120px),#FFFFFF 100%)"></div>
 
 <sc-if value="{{ heroFramed }}" hint-placeholder-val="{{ true }}">
-<section style="max-width:1320px;margin:0 auto;padding:clamp(36px,5vw,72px) clamp(20px,4vw,48px) clamp(56px,7vw,96px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:clamp(32px,5vw,80px);align-items:center">
-  <div style="display:flex;flex-direction:column;gap:26px">
+<div class="hero-art" role="img" aria-label="Painted portrait of Ryan Montbleau by Katie Swatland"></div>
+<div class="hero-paint" role="img" aria-label="Painted portrait of Ryan Montbleau by Katie Swatland"></div>
+<section style="max-width:1320px;margin:0 auto;padding:clamp(32px,5vw,72px) clamp(20px,4vw,48px) clamp(56px,7vw,96px)">
+  <div class="hero-copy">
     <div style="font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:500;color:#5a3a22">New album: Fine Lines</div>
-    <h1 style="margin:0;font-weight:900;font-size:clamp(48px,7vw,104px);line-height:0.88;letter-spacing:-0.035em;text-transform:uppercase">Ryan<br>Montbleau</h1>
+    <h1 style="margin:0;font-weight:900;font-size:clamp(48px,6vw,96px);line-height:0.88;letter-spacing:-0.035em;text-transform:uppercase">Ryan<br>Montbleau</h1>
     <div style="display:flex;gap:12px;flex-wrap:wrap">
       <a href="#tour" style="text-decoration:none;background:#FF5B2E;color:#141414;padding:14px 22px;border-radius:999px;font-weight:600;font-size:15px" style-hover="background:#141414;color:#FFFFFF">See tour dates</a>
       <a href="https://hypeddit.com/ryanmontbleauband/whatsinside" target="_blank" style="text-decoration:none;border:1.5px solid #141414;color:#141414;padding:13px 22px;border-radius:999px;font-weight:600;font-size:15px" style-hover="background:#141414;color:#FFFFFF">Play "What's Inside"</a>
@@ -84,13 +100,8 @@ input::placeholder{color:#8A857C}
       <span style="display:flex;flex-direction:column;gap:2px"><span style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#6B675F;text-transform:uppercase;letter-spacing:0.06em">New single</span><span style="font-weight:700;font-size:16px">What's Inside ▶</span></span>
     </a>
   </div>
-  <div style="display:flex;justify-content:center">
-    <figure style="margin:0;width:min(100%,400px);transform:rotate(1.5deg);background:#FFFFFF;padding:10px 10px 0;box-shadow:0 1px 2px rgba(43,27,20,.12),0 12px 28px rgba(43,27,20,.12)">
-      <img src="/assets/bio-painting.jpg" alt="Painted portrait of Ryan Montbleau by Katie Swatland" style="width:100%;aspect-ratio:4/5;object-fit:cover;display:block;background:#EDEAE4">
-      <figcaption style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#6B675F;padding:10px 2px 12px;display:block">Painting by Katie Swatland</figcaption>
-    </figure>
-  </div>
 </section>
+<span class="hero-credit" style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#5a3a22">Painting by Katie Swatland</span>
 </sc-if>
 
 <sc-if value="{{ heroFull }}" hint-placeholder-val="{{ false }}">
