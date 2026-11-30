@@ -20,6 +20,8 @@ a{color:#141414;text-decoration-thickness:1px;text-underline-offset:3px}
 a:hover{color:#E8461C}
 input::placeholder{color:#8A857C}
 @media (min-width:840px){.bio-print{position:sticky;top:110px}}
+.edge{display:block;width:100%;height:clamp(36px,4.6vw,80px);margin-bottom:-1px}
+.edge-b{margin:-1px 0 0}
 .hero-band{position:relative;isolation:isolate;background:#FFFFFF}
 .hero-art{aspect-ratio:3/2;background:#F5EEE4 url('/assets/hero-painting.jpg') center/cover no-repeat}
 .hero-copy{display:flex;flex-direction:column;gap:22px}
@@ -197,15 +199,16 @@ input::placeholder{color:#8A857C}
 </section>
 </div>
 
+<div class="single-band">
+<img class="edge" src="/assets/edge-top.svg" alt="" aria-hidden="true">
 <div style="background:#FFE9DF">
-<section id="music" style="max-width:1320px;margin:0 auto;padding:clamp(72px,9vw,128px) clamp(20px,4vw,48px);scroll-margin-top:70px">
+<section id="music" style="max-width:1320px;margin:0 auto;padding:clamp(48px,6vw,96px) clamp(20px,4vw,48px);scroll-margin-top:70px">
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(28px,4vw,64px);align-items:center;position:relative;overflow:hidden;isolation:isolate">
     
     <div style="display:flex;justify-content:center"><img src="https://static.wixstatic.com/media/c213c1_86adddb29bba4bca9af59692a40cb624~mv2.jpeg/v1/fill/w_700,h_700,al_c,q_85/whatsinside.jpeg" alt="What's Inside single cover" style="width:min(100%,340px);aspect-ratio:1;object-fit:cover;display:block;transform:rotate(-2deg);border:10px solid #FFFFFF;box-shadow:0 12px 28px rgba(120,40,10,0.14)"></div>
     <div style="display:flex;flex-direction:column;gap:20px">
-      <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;text-transform:uppercase;letter-spacing:0.06em;color:#6B3A26">Ryan Montbleau Band · New single</span>
-      <h2 style="margin:0;font-weight:900;font-size:clamp(44px,6vw,88px);letter-spacing:-0.035em;line-height:0.9">What's Inside</h2>
-      <p style="margin:0;max-width:460px;font-size:17px;line-height:1.55;color:#3B2E28;text-wrap:pretty">The first song out from Fine Lines, the new record. It's one of the funkier things he's put out, and it sounds best loud.</p>
+      <h2 style="margin:0;font-weight:900;font-size:clamp(44px,6vw,88px);letter-spacing:-0.035em;line-height:0.9">New single</h2>
+      <p style="margin:0;max-width:460px;font-size:17px;line-height:1.55;color:#3B2E28;text-wrap:pretty">This is the first song out from Ryan's new record, Fine Lines.</p>
       <div style="display:flex;gap:10px;flex-wrap:wrap">
         <a href="https://open.spotify.com/artist/5Q2ZtOZ0vOdtcjGDOq6ZQc" target="_blank" style="text-decoration:none;background:#141414;color:#FFFFFF;padding:12px 20px;border-radius:999px;font-weight:600;font-size:14px" style-hover="background:#FF5B2E;color:#141414">Spotify</a>
         <a href="https://music.apple.com/artist/327150545" target="_blank" style="text-decoration:none;background:#FFFFFF;color:#141414;padding:12px 20px;border-radius:999px;font-weight:600;font-size:14px" style-hover="background:#141414;color:#FFFFFF">Apple Music</a>
@@ -215,16 +218,18 @@ input::placeholder{color:#8A857C}
   </div>
 </section>
 </div>
+<img class="edge edge-b" src="/assets/edge-bottom.svg" alt="" aria-hidden="true">
+</div>
 
-<div style="background:#5a3a22;color:#FFFFFF">
-<section id="video" style="max-width:1320px;margin:0 auto;padding:clamp(72px,9vw,128px) clamp(20px,4vw,48px);scroll-margin-top:70px">
+<div>
+<section id="video" style="max-width:1320px;margin:0 auto;padding:clamp(56px,7vw,96px) clamp(20px,4vw,48px) clamp(40px,5vw,64px);scroll-margin-top:70px">
 <div style="max-width:860px;margin:0 auto">
   <div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:28px">
     <div style="display:flex;flex-direction:column">
       <h2 style="margin:0;font-weight:800;font-size:clamp(36px,4.4vw,60px);letter-spacing:-0.03em;line-height:0.95">Video</h2>
       
     </div>
-    <a href="https://www.youtube.com/user/RyanMontbleau" target="_blank" style="font-size:15px;font-weight:600;color:#FFFFFF">More on YouTube →</a>
+    <a href="https://www.youtube.com/user/RyanMontbleau" target="_blank" style="font-size:15px;font-weight:600;color:#141414">More on YouTube →</a>
   </div>
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:20px">
     <div style="grid-column:1/-1;width:100%;max-width:860px;border-radius:12px;overflow:hidden;background:#141414;aspect-ratio:16/9;position:relative">
@@ -242,8 +247,8 @@ input::placeholder{color:#8A857C}
       </sc-if>
     </div>
     <sc-for list="{{ videoTiles }}" as="v" hint-placeholder-count="3">
-      <button onClick="{{ v.select }}" style="font:inherit;text-align:left;background:none;border:0;padding:0;cursor:pointer;display:flex;flex-direction:column;gap:12px;color:#FFFFFF" style-hover="opacity:0.8">
-        <img src="{{ v.thumb }}" alt="{{ v.title }}" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;display:block;background:#4A2F1C">
+      <button onClick="{{ v.select }}" style="font:inherit;text-align:left;background:none;border:0;padding:0;cursor:pointer;display:flex;flex-direction:column;gap:12px;color:#141414" style-hover="opacity:0.8">
+        <img src="{{ v.thumb }}" alt="{{ v.title }}" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;display:block;background:#EDEAE4">
         <span style="font-weight:600;font-size:15px">{{ v.title }}</span>
       </button>
     </sc-for>
@@ -252,9 +257,9 @@ input::placeholder{color:#8A857C}
 </section>
 </div>
 
-<div style="position:relative;isolation:isolate">
+<div style="position:relative">
   <sc-if value="{{ brush }}" hint-placeholder-val="{{ true }}">
-    <img src="/assets/drips.jpg" alt="" aria-hidden="true" style="position:absolute;z-index:-1;top:0;left:0;width:clamp(240px,28vw,400px);mix-blend-mode:multiply;pointer-events:none;transform:scaleX(-1);-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent 100%),linear-gradient(90deg,transparent 0,#000 30%);mask-image:linear-gradient(180deg,#000 55%,transparent 100%),linear-gradient(90deg,transparent 0,#000 30%);-webkit-mask-composite:source-in;mask-composite:intersect">
+    <img src="/assets/drips.jpg" alt="" aria-hidden="true" style="position:absolute;z-index:-1;top:clamp(-220px,-14vw,-120px);left:0;width:clamp(260px,30vw,440px);mix-blend-mode:multiply;pointer-events:none;transform:scaleX(-1);-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 22%,#000 60%,transparent 100%),linear-gradient(90deg,transparent 0,#000 30%);mask-image:linear-gradient(180deg,transparent 0,#000 22%,#000 60%,transparent 100%),linear-gradient(90deg,transparent 0,#000 30%);-webkit-mask-composite:source-in;mask-composite:intersect">
   </sc-if>
 <section id="bio" style="max-width:1320px;margin:0 auto;padding:clamp(72px,9vw,128px) clamp(20px,4vw,48px);scroll-margin-top:70px">
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:clamp(32px,5vw,80px);align-items:start">
