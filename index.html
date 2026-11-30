@@ -363,7 +363,7 @@ input::placeholder{color:#8A857C}
 
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props="{&quot;logo&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Painted portrait&quot;,&quot;Original&quot;],&quot;default&quot;:&quot;Painted portrait&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;brushwork&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;},&quot;heroVariant&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Framed print&quot;,&quot;Full-bleed photo&quot;,&quot;Split&quot;],&quot;default&quot;:&quot;Framed print&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;showGraphics&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;},&quot;showYesDarling&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;},&quot;bandsintownAppId&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;ryanmontbleau-site&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
+<script type="text/x-dc" data-dc-script data-props="{&quot;logo&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Painted portrait&quot;,&quot;Original&quot;],&quot;default&quot;:&quot;Painted portrait&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;brushwork&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;},&quot;heroVariant&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Framed print&quot;,&quot;Full-bleed photo&quot;,&quot;Split&quot;],&quot;default&quot;:&quot;Framed print&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;showGraphics&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;},&quot;showYesDarling&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;},&quot;bandsintownAppId&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
 const ARTIST = 'Ryan Montbleau';
 const VIDEOS = [
   { id: 'Vt07dJEVnM4', title: 'Water (EP) trailer' },
@@ -414,7 +414,8 @@ class Component extends DCLogic {
 
   componentDidMount() {
     this.playLogo();
-    const appId = this.props.bandsintownAppId || 'ryanmontbleau-site';
+    const host = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 'rmb-seven.vercel.app' : location.hostname;
+    const appId = this.props.bandsintownAppId || ('js_' + host);
     fetch(`https://rest.bandsintown.com/artists/${encodeURIComponent(ARTIST)}/events?app_id=${encodeURIComponent(appId)}&date=upcoming`)
       .then(r => r.ok ? r.json() : [])
       .then(d => this.setState({ events: Array.isArray(d) ? d.map(mapEvent) : [] }))
