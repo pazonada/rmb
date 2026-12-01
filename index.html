@@ -25,9 +25,9 @@ a{color:#141414;text-decoration-thickness:1px;text-underline-offset:3px}
 a:hover{color:#7A2232}
 input::placeholder{color:#8A857C}
 @media (min-width:840px){.bio-print{position:sticky;top:110px}}
-.single-band{background-color:#FCFCFA;background-image:repeating-linear-gradient(180deg,transparent 0 31px,#C3D3E8 31px 32px)}
-.edge{display:block;width:100%;height:clamp(36px,4.6vw,80px);margin-bottom:-1px}
-.edge-b{margin:-1px 0 0}
+.single-wrap{--eh:clamp(36px,4.6vw,80px);position:relative;z-index:1;filter:drop-shadow(0 0 .6px rgba(42,58,85,.45)) drop-shadow(0 3px 3px rgba(42,58,85,.16)) drop-shadow(0 -3px 3px rgba(42,58,85,.16))}
+.single-rim{background:#FFFFFF;-webkit-mask:url('/assets/tear-top.svg') top/100% var(--eh) no-repeat,linear-gradient(#000,#000) center/100% calc(100% - 2*var(--eh) + 2px) no-repeat,url('/assets/tear-bottom.svg') bottom/100% var(--eh) no-repeat;mask:url('/assets/tear-top.svg') top/100% var(--eh) no-repeat,linear-gradient(#000,#000) center/100% calc(100% - 2*var(--eh) + 2px) no-repeat,url('/assets/tear-bottom.svg') bottom/100% var(--eh) no-repeat}
+.single-band{padding:var(--eh) 0;background-color:#F9F9F6;background-image:repeating-linear-gradient(180deg,transparent 0 31px,#C3D3E8 31px 32px);-webkit-mask:url('/assets/tear-top-inner.svg') top/100% var(--eh) no-repeat,linear-gradient(#000,#000) center/100% calc(100% - 2*var(--eh) + 2px) no-repeat,url('/assets/tear-bottom-inner.svg') bottom/100% var(--eh) no-repeat;mask:url('/assets/tear-top-inner.svg') top/100% var(--eh) no-repeat,linear-gradient(#000,#000) center/100% calc(100% - 2*var(--eh) + 2px) no-repeat,url('/assets/tear-bottom-inner.svg') bottom/100% var(--eh) no-repeat}
 .hero-band{position:relative;isolation:isolate;background:#FFFFFF}
 .hero-art{aspect-ratio:3/2;background:#F5EEE4 url('/assets/hero-painting.jpg') center/cover no-repeat}
 .hero-copy{display:flex;flex-direction:column;gap:22px}
@@ -205,11 +205,10 @@ input::placeholder{color:#8A857C}
 </section>
 </div>
 
-<div class="single-band">
-<img class="edge" src="/assets/edge-top.svg" alt="" aria-hidden="true">
+<div class="single-wrap"><div class="single-rim"><div class="single-band">
 <div>
 <section id="music" style="max-width:1320px;margin:0 auto;padding:clamp(48px,6vw,96px) clamp(20px,4vw,48px);scroll-margin-top:70px">
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(28px,4vw,64px);align-items:center;position:relative;overflow:hidden;isolation:isolate">
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(28px,4vw,64px);align-items:center;position:relative;isolation:isolate">
     
     <div style="display:flex;justify-content:center"><img src="https://static.wixstatic.com/media/c213c1_86adddb29bba4bca9af59692a40cb624~mv2.jpeg/v1/fill/w_700,h_700,al_c,q_85/whatsinside.jpeg" alt="What's Inside single cover" style="width:min(100%,340px);aspect-ratio:1;object-fit:cover;display:block;transform:rotate(-2deg);border:10px solid #FFFFFF;box-shadow:0 12px 28px rgba(120,40,10,0.14)"></div>
     <div style="display:flex;flex-direction:column;gap:20px">
@@ -224,7 +223,8 @@ input::placeholder{color:#8A857C}
   </div>
 </section>
 </div>
-<img class="edge edge-b" src="/assets/edge-bottom.svg" alt="" aria-hidden="true">
+</div>
+</div>
 </div>
 
 <div>
