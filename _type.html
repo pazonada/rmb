@@ -1,0 +1,55 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Type directions · Ryan Montbleau</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;800&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+html,body{margin:0;height:100%}
+body{display:flex;flex-direction:column;font-family:'Archivo',sans-serif;background:#F4F1EC;color:#141414}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:14px 20px;border-bottom:1px solid #E2DDD4;background:#fff}
+.bar h1{font:800 16px 'Archivo',sans-serif;margin:0 14px 0 0}
+.opt{display:flex;align-items:center;gap:10px;border:1.5px solid #E2DDD4;background:#fff;border-radius:999px;padding:6px 14px 6px 6px;cursor:pointer;font:600 14px 'Archivo',sans-serif;color:#141414}
+.opt[aria-pressed="true"]{border-color:#141414;box-shadow:0 0 0 1px #141414}
+.sw{display:flex}.sw i{width:18px;height:18px;border-radius:50%;border:2px solid #fff;margin-left:-6px}.sw i:first-child{margin-left:0}
+.note{flex-basis:100%;font:500 12px 'IBM Plex Mono',monospace;color:#6B675F;margin:2px 0 0}
+iframe{flex:1;width:100%;border:0;background:#fff}
+</style>
+<div class="bar">
+  <h1>Type directions</h1>
+  <div id="opts" style="display:contents"></div>
+  <p class="note" id="note"></p>
+</div>
+<iframe id="f" src="/"></iframe>
+<script>
+const P = [
+  {name:'Current', fam:null, note:'What\'s live now: Bowlby One logo, Archivo headers.'},
+  {name:'IM Fell English', fam:"'IM Fell English',serif", w:400, logo:"'IM Fell English',serif", lw:400, ls:'-0.01em', note:'Free revival of 17th\u201318th-century English printing type, ink texture and all. Closest in spirit to Broadsheet.'},
+  {name:'IM Fell + small caps logo', fam:"'IM Fell English',serif", w:400, logo:"'IM Fell English SC',serif", lw:400, ls:'0.02em', note:'Same headers, with the logo in old-style small caps, like a newspaper masthead.'},
+  {name:'IM Fell Double Pica', fam:"'IM Fell Double Pica',serif", w:400, logo:"'IM Fell Double Pica',serif", lw:400, ls:'-0.01em', note:'A slightly sturdier member of the same historical family. A bit easier to read big.'},
+  {name:'Libre Caslon Display', fam:"'Libre Caslon Display',serif", w:400, logo:"'Libre Caslon Display',serif", lw:400, ls:'-0.01em', note:'Caslon, the type of 18th-century newspapers, cleaned up. Elegant, high contrast.'},
+  {name:'Libre Caslon Bold', fam:"'Libre Caslon Text',serif", w:700, logo:"'Libre Caslon Text',serif", lw:700, ls:'-0.02em', note:'Heavier Caslon. Feels like a bold newspaper headline.'},
+];
+const f = document.getElementById('f'), opts = document.getElementById('opts'), note = document.getElementById('note');
+let cur = 1, edgeSrc = {};
+const FONTS_=0;
+const FONTS='https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=IM+Fell+Double+Pica:ital@0;1&family=Libre+Caslon+Display&family=Libre+Caslon+Text:wght@400;700&display=swap';
+function css(p){ if(!p.fam) return '';
+  return `h1,h2,h3{font-family:${p.fam}!important;font-weight:${p.w}!important;letter-spacing:-0.01em!important}
+h1{line-height:.95!important}
+[style*="Bowlby One"]{font-family:${p.logo}!important;font-weight:${p.lw}!important;letter-spacing:${p.ls}!important;font-size:22px!important;line-height:1!important}`}
+async function paint(){
+  const p = P[cur], doc = f.contentDocument; if(!doc) return;
+  if(!doc.getElementById('palf')){const l=doc.createElement('link');l.id='palf';l.rel='stylesheet';l.href=FONTS;doc.head.appendChild(l)}
+  let s = doc.getElementById('pal'); if(!s){s = doc.createElement('style'); s.id='pal'; doc.head.appendChild(s)}
+  s.textContent = css(p);
+  note.textContent = p.note;
+  [...opts.children].forEach((b,i)=>b.setAttribute('aria-pressed', i===cur));
+}
+{const l=document.createElement('link');l.rel='stylesheet';l.href=FONTS;document.head.appendChild(l)}
+P.forEach((p,i)=>{
+  const b = document.createElement('button'); b.className='opt';
+  b.innerHTML = `<span style="font-family:${p.fam||'Archivo'};font-size:16px;padding-left:8px">${p.name}</span>`;
+  b.onclick = ()=>{cur=i; paint()}; opts.appendChild(b);
+});
+f.addEventListener('load', ()=>{ paint(); setTimeout(paint, 800); setTimeout(paint, 2500); });
+</script>

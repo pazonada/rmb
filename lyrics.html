@@ -13,6 +13,15 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=IBM+Plex+Mono:wght@400;500&family=Bowlby+One&display=swap" rel="stylesheet">
 <style>
+.logo-face img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.logo-face .s2{animation:logo2 8.5s infinite}.logo-face .s3{animation:logo3 8.5s infinite}.logo-face .s4{animation:logo4 8.5s infinite}
+@keyframes logo2{0%,8.2%{opacity:0}15.3%,93%{opacity:1}100%{opacity:0}}
+@keyframes logo3{0%,18.8%{opacity:0}25.9%,93%{opacity:1}100%{opacity:0}}
+@keyframes logo4{0%,29.4%{opacity:0}36.5%,93%{opacity:1}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.logo-face .s2,.logo-face .s3,.logo-face .s4{animation:none;opacity:1}}
+.site-header{position:sticky;top:0;z-index:20;background:#FFFFFF;border-bottom:1px solid #ECE9E3;transform:translateZ(0)}
+@media (max-width:639px){.site-nav{flex-wrap:nowrap!important;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;width:100%;padding-bottom:2px}.site-nav::-webkit-scrollbar{display:none}.site-nav>*{flex:none}.site-nav>.btn-primary{position:absolute;top:22px;right:20px}}
+
 .btn-primary{background:#1F3A5F;color:#FFFFFF;border:1.5px solid #1F3A5F;transition:background-color .15s,border-color .15s,color .15s}
 .btn-primary:hover{background:#142844;border-color:#142844;color:#FFFFFF}
 .btn-secondary{background:#FFFFFF;color:#7A2232;border:1.5px solid #7A2232;transition:background-color .15s,border-color .15s,color .15s}
@@ -29,18 +38,18 @@ input::placeholder{color:#8A857C}
 
 <div style="min-height:100vh;background:#FFFFFF;position:relative;isolation:isolate;overflow-x:clip">
 
-<header style="position:sticky;top:0;z-index:20;background:rgba(255,255,255,0.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid #ECE9E3">
+<header class="site-header">
   <div style="max-width:1320px;margin:0 auto;padding:14px clamp(20px,4vw,48px);display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap">
-      <a href="/" aria-label="Ryan Montbleau" onMouseEnter="{{ replayLogo }}" style="text-decoration:none;color:#2b1b14;display:flex;align-items:center;gap:12px;flex-shrink:0" style-hover="color:#2b1b14">
-        <span style="position:relative;width:52px;height:52px;border-radius:50%;overflow:hidden;background:#efe6da;flex:none">
-          <img src="/assets/face-stage-1.jpg" alt="" style="position:absolute;inset:0;width:100%;height:100%;display:block">
-          <img src="/assets/face-stage-2.jpg" alt="" style="position:absolute;inset:0;width:100%;height:100%;display:block;opacity:{{ st2 }};transition:opacity 600ms ease">
-          <img src="/assets/face-stage-3.jpg" alt="" style="position:absolute;inset:0;width:100%;height:100%;display:block;opacity:{{ st3 }};transition:opacity 600ms ease">
-          <img src="/assets/face-stage-4.jpg" alt="" style="position:absolute;inset:0;width:100%;height:100%;display:block;opacity:{{ st4 }};transition:opacity 600ms ease">
+      <a href="/" aria-label="Ryan Montbleau" style="text-decoration:none;color:#2b1b14;display:flex;align-items:center;gap:12px;flex-shrink:0" style-hover="color:#2b1b14">
+        <span class="logo-face" style="position:relative;width:52px;height:52px;border-radius:50%;overflow:hidden;background:#efe6da;flex:none">
+          <img src="/assets/face-stage-1.jpg" alt="">
+          <img class="s2" src="/assets/face-stage-2.jpg" alt="">
+          <img class="s3" src="/assets/face-stage-3.jpg" alt="">
+          <img class="s4" src="/assets/face-stage-4.jpg" alt="">
         </span>
         <span style="font-family:'Bowlby One',sans-serif;font-size:20px;line-height:.92;text-transform:uppercase;display:flex;flex-direction:column"><span style="color:#7A2232">Ryan</span><span style="color:#141414">Montbleau</span></span>
       </a>
-    <nav style="display:flex;align-items:center;gap:clamp(14px,2.2vw,30px);flex-wrap:wrap;font-size:14px;font-weight:500">
+    <nav class="site-nav" style="display:flex;align-items:center;gap:clamp(14px,2.2vw,30px);flex-wrap:wrap;font-size:14px;font-weight:500">
       <a href="/#tour" style="text-decoration:none">Tour</a>
       <a href="/#music" style="text-decoration:none">Music</a>
       <a href="/#video" style="text-decoration:none">Video</a>
@@ -145,19 +154,9 @@ const letterOf = t => { const c = t.replace(/^[^A-Za-z0-9]+/, '').charAt(0).toUp
 const BTN = 'font:inherit;font-size:17px;text-align:left;border:0;border-radius:8px;padding:7px 10px;margin-left:-10px;cursor:pointer;line-height:1.3;';
 
 class Component extends DCLogic {
-  state = { idx: 0, q: '', stage: 1 };
-  logoTimers = [];
-  playLogo() {
-    this.logoTimers.forEach(clearTimeout);
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { this.setState({ stage: 4 }); return; }
-    this.setState({ stage: 1 });
-    this.logoTimers = [2,3,4].map((s,i) => setTimeout(() => this.setState({ stage: s }), 700 + i*900));
-    this.logoTimers.push(setTimeout(() => this.playLogo(), 700 + 2*900 + 6000));
-  }
-  componentWillUnmount() { this.logoTimers.forEach(clearTimeout); }
+  state = { idx: 0, q: '' };
 
   componentDidMount() {
-    this.playLogo();
     const h = decodeURIComponent((location.hash || '').slice(1));
     const i = SONGS.findIndex(s => s.title === h);
     if (i >= 0) this.setState({ idx: i });
@@ -184,10 +183,7 @@ class Component extends DCLogic {
     });
     const cur = SONGS[idx];
     const text = LYRICS[cur.title];
-    const stg = this.state.stage;
     return {
-      st2: stg >= 2 ? 1 : 0, st3: stg >= 3 ? 1 : 0, st4: stg >= 4 ? 1 : 0,
-      replayLogo: () => this.playLogo(),
       q, setQ: e => this.setState({ q: e.target.value }),
       countLabel: `${SONGS.length} songs`,
       groups,

@@ -13,6 +13,15 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=IBM+Plex+Mono:wght@400;500&family=Bowlby+One&display=swap" rel="stylesheet">
 <style>
+.logo-face img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.logo-face .s2{animation:logo2 8.5s infinite}.logo-face .s3{animation:logo3 8.5s infinite}.logo-face .s4{animation:logo4 8.5s infinite}
+@keyframes logo2{0%,8.2%{opacity:0}15.3%,93%{opacity:1}100%{opacity:0}}
+@keyframes logo3{0%,18.8%{opacity:0}25.9%,93%{opacity:1}100%{opacity:0}}
+@keyframes logo4{0%,29.4%{opacity:0}36.5%,93%{opacity:1}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.logo-face .s2,.logo-face .s3,.logo-face .s4{animation:none;opacity:1}}
+.site-header{position:sticky;top:0;z-index:20;background:#FFFFFF;border-bottom:1px solid #ECE9E3;transform:translateZ(0)}
+@media (max-width:639px){.site-nav{flex-wrap:nowrap!important;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;width:100%;padding-bottom:2px}.site-nav::-webkit-scrollbar{display:none}.site-nav>*{flex:none}.site-nav>.btn-primary{position:absolute;top:22px;right:20px}}
+
 .btn-primary{background:#1F3A5F;color:#FFFFFF;border:1.5px solid #1F3A5F;transition:background-color .15s,border-color .15s,color .15s}
 .btn-primary:hover{background:#142844;border-color:#142844;color:#FFFFFF}
 .btn-secondary{background:#FFFFFF;color:#7A2232;border:1.5px solid #7A2232;transition:background-color .15s,border-color .15s,color .15s}
@@ -56,15 +65,15 @@ input::placeholder{color:#8A857C}
 </sc-if>
 
 
-<header style="position:sticky;top:0;z-index:20;background:rgba(255,255,255,0.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid #ECE9E3">
+<header class="site-header">
   <div style="max-width:1320px;margin:0 auto;padding:14px clamp(20px,4vw,48px);display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap">
     <sc-if value="{{ logoPainted }}" hint-placeholder-val="{{ true }}">
-      <a href="#top" aria-label="Ryan Montbleau" onMouseEnter="{{ replayLogo }}" style="text-decoration:none;color:#2b1b14;display:flex;align-items:center;gap:12px;flex-shrink:0" style-hover="color:#2b1b14">
-        <span style="position:relative;width:52px;height:52px;border-radius:50%;overflow:hidden;background:#efe6da;flex:none">
-          <img src="/assets/face-stage-1.jpg" alt="" style="position:absolute;inset:0;width:100%;height:100%;display:block">
-          <img src="/assets/face-stage-2.jpg" alt="" style="position:absolute;inset:0;width:100%;height:100%;display:block;opacity:{{ st2 }};transition:opacity 600ms ease">
-          <img src="/assets/face-stage-3.jpg" alt="" style="position:absolute;inset:0;width:100%;height:100%;display:block;opacity:{{ st3 }};transition:opacity 600ms ease">
-          <img src="/assets/face-stage-4.jpg" alt="" style="position:absolute;inset:0;width:100%;height:100%;display:block;opacity:{{ st4 }};transition:opacity 600ms ease">
+      <a href="#top" aria-label="Ryan Montbleau" style="text-decoration:none;color:#2b1b14;display:flex;align-items:center;gap:12px;flex-shrink:0" style-hover="color:#2b1b14">
+        <span class="logo-face" style="position:relative;width:52px;height:52px;border-radius:50%;overflow:hidden;background:#efe6da;flex:none">
+          <img src="/assets/face-stage-1.jpg" alt="">
+          <img class="s2" src="/assets/face-stage-2.jpg" alt="">
+          <img class="s3" src="/assets/face-stage-3.jpg" alt="">
+          <img class="s4" src="/assets/face-stage-4.jpg" alt="">
         </span>
         <span style="font-family:'Bowlby One',sans-serif;font-size:20px;line-height:.92;text-transform:uppercase;display:flex;flex-direction:column"><span style="color:#7A2232">Ryan</span><span style="color:#141414">Montbleau</span></span>
       </a>
@@ -75,7 +84,7 @@ input::placeholder{color:#8A857C}
         <span style="width:34px;border-left:2px dashed #141414;background:linear-gradient(90deg,#141414 0 2px,transparent 2px 4px,#141414 4px 5px,transparent 5px 7px,#141414 7px 10px,transparent 10px 11px,#141414 11px 12px,transparent 12px 14px,#141414 14px 16px,transparent 16px 17px,#141414 17px 18px) center/18px 60% no-repeat"></span>
       </a>
     </sc-if>
-    <nav style="display:flex;align-items:center;gap:clamp(14px,2.2vw,30px);flex-wrap:wrap;font-size:14px;font-weight:500">
+    <nav class="site-nav" style="display:flex;align-items:center;gap:clamp(14px,2.2vw,30px);flex-wrap:wrap;font-size:14px;font-weight:500">
       <a href="#tour" style="text-decoration:none">Tour</a>
       <a href="#music" style="text-decoration:none">Music</a>
       <a href="#video" style="text-decoration:none">Video</a>
@@ -404,19 +413,9 @@ function mapEvent(e) {
 }
 
 class Component extends DCLogic {
-  state = { events: null, showAll: false, playing: false, vid: 0, email: '', subscribed: false, stage: 1 };
-  logoTimers = [];
-  playLogo() {
-    this.logoTimers.forEach(clearTimeout);
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { this.setState({ stage: 4 }); return; }
-    this.setState({ stage: 1 });
-    this.logoTimers = [2,3,4].map((s,i) => setTimeout(() => this.setState({ stage: s }), 700 + i*900));
-    this.logoTimers.push(setTimeout(() => this.playLogo(), 700 + 2*900 + 6000));
-  }
-  componentWillUnmount() { this.logoTimers.forEach(clearTimeout); }
+  state = { events: null, showAll: false, playing: false, vid: 0, email: '', subscribed: false };
 
   componentDidMount() {
-    this.playLogo();
     const host = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 'rmb-seven.vercel.app' : location.hostname;
     const appId = this.props.bandsintownAppId || ('js_' + host);
     fetch(`https://rest.bandsintown.com/artists/${encodeURIComponent(ARTIST)}/events?app_id=${encodeURIComponent(appId)}&date=upcoming`)
@@ -434,10 +433,7 @@ class Component extends DCLogic {
     const limit = 6;
     const dates = this.state.showAll ? all : all.slice(0, limit);
     const cur = VIDEOS[this.state.vid];
-    const stg = this.state.stage;
     return {
-      st2: stg >= 2 ? 1 : 0, st3: stg >= 3 ? 1 : 0, st4: stg >= 4 ? 1 : 0,
-      replayLogo: () => this.playLogo(),
       heroFramed: variant === 'Framed print',
       heroFull: variant === 'Full-bleed photo',
       heroSplit: variant === 'Split',
