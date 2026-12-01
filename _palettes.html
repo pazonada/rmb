@@ -1,0 +1,59 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Color directions · Ryan Montbleau</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;800&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+html,body{margin:0;height:100%}
+body{display:flex;flex-direction:column;font-family:'Archivo',sans-serif;background:#F4F1EC;color:#141414}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:14px 20px;border-bottom:1px solid #E2DDD4;background:#fff}
+.bar h1{font:800 16px 'Archivo',sans-serif;margin:0 14px 0 0}
+.opt{display:flex;align-items:center;gap:10px;border:1.5px solid #E2DDD4;background:#fff;border-radius:999px;padding:6px 14px 6px 6px;cursor:pointer;font:600 14px 'Archivo',sans-serif;color:#141414}
+.opt[aria-pressed="true"]{border-color:#141414;box-shadow:0 0 0 1px #141414}
+.sw{display:flex}.sw i{width:18px;height:18px;border-radius:50%;border:2px solid #fff;margin-left:-6px}.sw i:first-child{margin-left:0}
+.note{flex-basis:100%;font:500 12px 'IBM Plex Mono',monospace;color:#6B675F;margin:2px 0 0}
+iframe{flex:1;width:100%;border:0;background:#fff}
+</style>
+<div class="bar">
+  <h1>Color directions</h1>
+  <div id="opts" style="display:contents"></div>
+  <p class="note" id="note"></p>
+</div>
+<iframe id="f" src="/"></iframe>
+<script>
+const P = [
+  {name:'Current (orange)', a:'#FF5B2E', on:'#141414', d:'#8E2F1D', t:'#FFE9DF', note:'What\'s live now: orange buttons, brick-rust logo, peach band.'},
+  {name:'Hat olive', a:'#5E6B2C', on:'#FFFFFF', d:'#4A5523', t:'#EEF0DE', note:'Pulled from the green of his hat in Katie\'s painting. Earthy, but reads green, not brown.'},
+  {name:'Maroon', a:'#7A2232', on:'#FFFFFF', d:'#7A2232', t:'#F6E6E6', note:'Deep wine red for buttons and logo, soft blush band. Warm and a little moody.'},
+  {name:'Denim blue', a:'#2F5D8A', on:'#FFFFFF', d:'#1F3F63', t:'#E4EDF6', note:'A worn-in blue. Cool against the warm painting, so the art really pops.'},
+  {name:'Pine green', a:'#2E6A55', on:'#FFFFFF', d:'#1F4A3C', t:'#E3EFE9', note:'A cooler, deeper green than the hat. Calm and natural.'},
+  {name:'Olive + maroon', a:'#5E6B2C', on:'#FFFFFF', d:'#7A2232', t:'#F1EFE2', note:'Mix: olive buttons, maroon logo. Both colors live in the painting.'},
+  {name:'Blue + olive', a:'#2F5D8A', on:'#FFFFFF', d:'#4A5523', t:'#ECEFE0', note:'Mix: denim buttons, olive logo and band. Blues and greens together.'},
+];
+const f = document.getElementById('f'), opts = document.getElementById('opts'), note = document.getElementById('note');
+let cur = 0, edgeSrc = {};
+function css(p){return `
+[style*="background: rgb(255, 91, 46)"]{background:${p.a}!important;color:${p.on}!important;border-color:${p.a}!important}
+[style*="background: rgb(255, 91, 46)"] *{color:${p.on}!important}
+[style*="color: rgb(255, 91, 46)"]{color:${p.a}!important}
+[style*="color: rgb(142, 47, 29)"]{color:${p.d}!important}
+[style*="background: rgb(255, 233, 223)"]{background:${p.t}!important}`}
+async function paint(){
+  const p = P[cur], doc = f.contentDocument; if(!doc) return;
+  let s = doc.getElementById('pal'); if(!s){s = doc.createElement('style'); s.id='pal'; doc.head.appendChild(s)}
+  s.textContent = css(p);
+  for (const img of doc.querySelectorAll('img[src*="edge-"]')) {
+    const key = img.dataset.orig || (img.dataset.orig = img.getAttribute('src'));
+    if(!edgeSrc[key]) edgeSrc[key] = await fetch(key).then(r=>r.text());
+    img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(edgeSrc[key].replaceAll('#FFE9DF', p.t));
+  }
+  note.textContent = p.note;
+  [...opts.children].forEach((b,i)=>b.setAttribute('aria-pressed', i===cur));
+}
+P.forEach((p,i)=>{
+  const b = document.createElement('button'); b.className='opt';
+  b.innerHTML = `<span class="sw"><i style="background:${p.a}"></i><i style="background:${p.d}"></i><i style="background:${p.t}"></i></span>${p.name}`;
+  b.onclick = ()=>{cur=i; paint()}; opts.appendChild(b);
+});
+f.addEventListener('load', ()=>{ paint(); setTimeout(paint, 800); setTimeout(paint, 2500); });
+</script>
