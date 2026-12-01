@@ -95,7 +95,7 @@ input::placeholder{color:#8A857C}
     <h1 style="margin:0;font-weight:900;font-size:clamp(48px,6vw,96px);line-height:0.88;letter-spacing:-0.035em;text-transform:uppercase">Ryan<br>Montbleau</h1>
     <div style="display:flex;gap:12px;flex-wrap:wrap">
       <a href="#tour" style="text-decoration:none;background:#FF5B2E;color:#141414;padding:14px 22px;border-radius:999px;font-weight:600;font-size:15px" style-hover="background:#141414;color:#FFFFFF">See tour dates</a>
-      <a href="https://hypeddit.com/ryanmontbleauband/whatsinside" target="_blank" style="text-decoration:none;border:1.5px solid #141414;color:#141414;padding:13px 22px;border-radius:999px;font-weight:600;font-size:15px" style-hover="background:#141414;color:#FFFFFF">Play "What's Inside"</a>
+      <a href="#video" onClick="{{ playFeatured }}" style="text-decoration:none;border:1.5px solid #141414;color:#141414;padding:13px 22px;border-radius:999px;font-weight:600;font-size:15px" style-hover="background:#141414;color:#FFFFFF">Play "What's Inside"</a>
     </div>
     <a href="https://hypeddit.com/ryanmontbleauband/whatsinside" target="_blank" style="display:flex;align-items:center;gap:14px;text-decoration:none;color:#141414;border-top:1px solid #E6E2DA;padding-top:20px;max-width:380px">
       <img src="https://static.wixstatic.com/media/c213c1_86adddb29bba4bca9af59692a40cb624~mv2.jpeg/v1/fill/w_200,h_200,al_c,q_80/whatsinside.jpeg" alt="What's Inside cover" style="width:52px;height:52px;border-radius:6px;display:block">
@@ -133,7 +133,7 @@ input::placeholder{color:#8A857C}
     <h1 style="margin:0;font-weight:900;font-size:clamp(52px,8vw,124px);line-height:0.88;letter-spacing:-0.035em;text-transform:uppercase">Ryan<br>Montbleau</h1>
     <div style="display:flex;gap:12px;flex-wrap:wrap">
       <a href="#tour" style="text-decoration:none;background:#FF5B2E;color:#141414;padding:14px 22px;border-radius:999px;font-weight:600;font-size:15px" style-hover="background:#141414;color:#FFFFFF">See tour dates</a>
-      <a href="https://hypeddit.com/ryanmontbleauband/whatsinside" target="_blank" style="text-decoration:none;border:1.5px solid #141414;color:#141414;padding:13px 22px;border-radius:999px;font-weight:600;font-size:15px" style-hover="background:#141414;color:#FFFFFF">Play "What's Inside"</a>
+      <a href="#video" onClick="{{ playFeatured }}" style="text-decoration:none;border:1.5px solid #141414;color:#141414;padding:13px 22px;border-radius:999px;font-weight:600;font-size:15px" style-hover="background:#141414;color:#FFFFFF">Play "What's Inside"</a>
     </div>
   </div>
   <div style="border-radius:20px;overflow:hidden;aspect-ratio:4/5;background:#EDEAE4">
@@ -231,7 +231,7 @@ input::placeholder{color:#8A857C}
     </div>
     <a href="https://www.youtube.com/user/RyanMontbleau" target="_blank" style="font-size:15px;font-weight:600;color:#141414">More on YouTube →</a>
   </div>
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:20px">
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:20px">
     <div style="grid-column:1/-1;width:100%;max-width:860px;border-radius:12px;overflow:hidden;background:#141414;aspect-ratio:16/9;position:relative">
       <sc-if value="{{ playing }}" hint-placeholder-val="{{ false }}">
         <iframe src="{{ embedUrl }}" title="{{ current.title }}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen="true" style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe>
@@ -366,6 +366,7 @@ input::placeholder{color:#8A857C}
 <script type="text/x-dc" data-dc-script data-props="{&quot;logo&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Painted portrait&quot;,&quot;Original&quot;],&quot;default&quot;:&quot;Painted portrait&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;brushwork&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;},&quot;heroVariant&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Framed print&quot;,&quot;Full-bleed photo&quot;,&quot;Split&quot;],&quot;default&quot;:&quot;Framed print&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;showGraphics&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;},&quot;showYesDarling&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;},&quot;bandsintownAppId&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
 const ARTIST = 'Ryan Montbleau';
 const VIDEOS = [
+  { id: 'FPbZGBlaE-o', title: 'What\'s Inside (Official Music Video)' },
   { id: 'Vt07dJEVnM4', title: 'Water (EP) trailer' },
   { id: 'DQaAIxneNqw', title: 'Fire (EP) trailer' },
   { id: 'qKkUm-dL_l8', title: 'Wood (EP) trailer' },
@@ -456,6 +457,7 @@ class Component extends DCLogic {
       notPlaying: !this.state.playing,
       embedUrl: `https://www.youtube.com/embed/${cur.id}?autoplay=1&rel=0`,
       play: () => this.setState({ playing: true }),
+      playFeatured: () => this.setState({ vid: 0, playing: true }),
       videoTiles: VIDEOS.map((v, i) => ({ ...v, i })).filter(v => v.i !== this.state.vid).map(v => ({ ...v, select: () => this.setState({ vid: v.i, playing: true }) })),
       email: this.state.email,
       setEmail: e => this.setState({ email: e.target.value }),
