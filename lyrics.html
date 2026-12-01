@@ -13,11 +13,16 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=IBM+Plex+Mono:wght@400;500&family=Bowlby+One&display=swap" rel="stylesheet">
 <style>
+.btn-primary{background:#1F3A5F;color:#FFFFFF;border:1.5px solid #1F3A5F;transition:background-color .15s,border-color .15s,color .15s}
+.btn-primary:hover{background:#142844;border-color:#142844;color:#FFFFFF}
+.btn-secondary{background:#FFFFFF;color:#7A2232;border:1.5px solid #7A2232;transition:background-color .15s,border-color .15s,color .15s}
+.btn-secondary:hover{background:#7A2232;border-color:#7A2232;color:#FFFFFF}
+
 html{scroll-behavior:smooth}
 body{margin:0;background:#FFFFFF;color:#141414;font-family:'Archivo',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 *{box-sizing:border-box}
 a{color:#141414;text-decoration-thickness:1px;text-underline-offset:3px}
-a:hover{color:#E8461C}
+a:hover{color:#7A2232}
 input::placeholder{color:#8A857C}
 </style>
 </helmet>
@@ -33,16 +38,16 @@ input::placeholder{color:#8A857C}
           <img src="/assets/face-stage-3.jpg" alt="" style="position:absolute;inset:0;width:100%;height:100%;display:block;opacity:{{ st3 }};transition:opacity 600ms ease">
           <img src="/assets/face-stage-4.jpg" alt="" style="position:absolute;inset:0;width:100%;height:100%;display:block;opacity:{{ st4 }};transition:opacity 600ms ease">
         </span>
-        <span style="font-family:'Bowlby One',sans-serif;font-size:20px;line-height:.92;text-transform:uppercase;display:flex;flex-direction:column"><span style="color:#8E2F1D">Ryan</span><span style="color:#141414">Montbleau</span></span>
+        <span style="font-family:'Bowlby One',sans-serif;font-size:20px;line-height:.92;text-transform:uppercase;display:flex;flex-direction:column"><span style="color:#7A2232">Ryan</span><span style="color:#141414">Montbleau</span></span>
       </a>
     <nav style="display:flex;align-items:center;gap:clamp(14px,2.2vw,30px);flex-wrap:wrap;font-size:14px;font-weight:500">
       <a href="/#tour" style="text-decoration:none">Tour</a>
       <a href="/#music" style="text-decoration:none">Music</a>
       <a href="/#video" style="text-decoration:none">Video</a>
       <a href="/#bio" style="text-decoration:none">Bio</a>
-      <a href="/lyrics" style="text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px;text-decoration-color:#FF5B2E">Lyrics</a>
+      <a href="/lyrics" style="text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px;text-decoration-color:#7A2232">Lyrics</a>
       <a href="https://stores.portmerch.com/ryanmontbleau/" target="_blank" style="text-decoration:none">Store</a>
-      <a href="/#tour" style="text-decoration:none;background:#FF5B2E;color:#141414;padding:9px 16px;border-radius:999px;font-weight:600" style-hover="background:#141414;color:#FFFFFF">Tickets</a>
+      <a class="btn-primary" href="/#tour" style="text-decoration:none;padding:9px 16px;border-radius:999px;font-weight:600">Tickets</a>
     </nav>
   </div>
 </header>
@@ -64,10 +69,10 @@ input::placeholder{color:#8A857C}
     <div style="flex:1 1 260px;max-width:100%;display:flex;flex-direction:column;gap:28px;min-width:0;align-self:flex-start">
       <sc-for list="{{ groups }}" as="g" hint-placeholder-count="4">
         <div style="display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;border-top:1px solid #E6E2DA;padding-top:14px">
-          <span style="font-weight:900;font-size:22px;letter-spacing:-0.02em;color:#FF5B2E">{{ g.letter }}</span>
+          <span style="font-weight:900;font-size:22px;letter-spacing:-0.02em;color:#7A2232">{{ g.letter }}</span>
           <div style="display:flex;flex-direction:column;gap:2px">
             <sc-for list="{{ g.songs }}" as="s" hint-placeholder-count="3">
-              <button onClick="{{ s.select }}" style="{{ s.style }}" style-hover="background:#FFE9DF">{{ s.title }}</button>
+              <button onClick="{{ s.select }}" style="{{ s.style }}" style-hover="background:#E6ECF3">{{ s.title }}</button>
             </sc-for>
           </div>
         </div>
@@ -98,15 +103,15 @@ input::placeholder{color:#8A857C}
             <span style="font-weight:700;font-size:20px;letter-spacing:-0.01em">Lyrics coming soon.</span>
             <span style="font-size:16px;line-height:1.55;color:#4A4741;text-wrap:pretty">We're still moving the words for this one over. You can read them on the old site for now, or listen on Spotify.</span>
             <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:6px">
-              <a href="{{ current.url }}" target="_blank" style="text-decoration:none;background:#141414;color:#FFFFFF;padding:11px 18px;border-radius:999px;font-weight:600;font-size:14px" style-hover="background:#FF5B2E;color:#141414">Read the lyrics</a>
-              <a href="{{ spotifyUrl }}" target="_blank" style="text-decoration:none;border:1.5px solid #141414;color:#141414;padding:10px 18px;border-radius:999px;font-weight:600;font-size:14px" style-hover="background:#141414;color:#FFFFFF">Listen on Spotify</a>
+              <a class="btn-primary" href="{{ current.url }}" target="_blank" style="text-decoration:none;padding:11px 18px;border-radius:999px;font-weight:600;font-size:14px">Read the lyrics</a>
+              <a class="btn-secondary" href="{{ spotifyUrl }}" target="_blank" style="text-decoration:none;padding:10px 18px;border-radius:999px;font-weight:600;font-size:14px">Listen on Spotify</a>
             </div>
           </div>
         </sc-if>
       </div>
       <div style="display:flex;justify-content:space-between;gap:12px;border-top:1px solid #E6E2DA;padding:14px clamp(20px,3vw,36px)">
-        <button onClick="{{ prev }}" style="font:inherit;font-size:14px;font-weight:600;background:none;border:0;padding:6px 0;cursor:pointer;color:#141414;text-align:left;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" style-hover="color:#E8461C">← {{ prevTitle }}</button>
-        <button onClick="{{ next }}" style="font:inherit;font-size:14px;font-weight:600;background:none;border:0;padding:6px 0;cursor:pointer;color:#141414;text-align:right;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" style-hover="color:#E8461C">{{ nextTitle }} →</button>
+        <button onClick="{{ prev }}" style="font:inherit;font-size:14px;font-weight:600;background:none;border:0;padding:6px 0;cursor:pointer;color:#141414;text-align:left;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" style-hover="color:#7A2232">← {{ prevTitle }}</button>
+        <button onClick="{{ next }}" style="font:inherit;font-size:14px;font-weight:600;background:none;border:0;padding:6px 0;cursor:pointer;color:#141414;text-align:right;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" style-hover="color:#7A2232">{{ nextTitle }} →</button>
       </div>
     </article>
 

@@ -13,13 +13,19 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=IBM+Plex+Mono:wght@400;500&family=Bowlby+One&display=swap" rel="stylesheet">
 <style>
+.btn-primary{background:#1F3A5F;color:#FFFFFF;border:1.5px solid #1F3A5F;transition:background-color .15s,border-color .15s,color .15s}
+.btn-primary:hover{background:#142844;border-color:#142844;color:#FFFFFF}
+.btn-secondary{background:#FFFFFF;color:#7A2232;border:1.5px solid #7A2232;transition:background-color .15s,border-color .15s,color .15s}
+.btn-secondary:hover{background:#7A2232;border-color:#7A2232;color:#FFFFFF}
+
 html{scroll-behavior:smooth}
 body{margin:0;background:#FFFFFF;color:#141414;font-family:'Archivo',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 *{box-sizing:border-box}
 a{color:#141414;text-decoration-thickness:1px;text-underline-offset:3px}
-a:hover{color:#E8461C}
+a:hover{color:#7A2232}
 input::placeholder{color:#8A857C}
 @media (min-width:840px){.bio-print{position:sticky;top:110px}}
+.single-band{background-color:#FCFCFA;background-image:repeating-linear-gradient(180deg,transparent 0 31px,#C3D3E8 31px 32px)}
 .edge{display:block;width:100%;height:clamp(36px,4.6vw,80px);margin-bottom:-1px}
 .edge-b{margin:-1px 0 0}
 .hero-band{position:relative;isolation:isolate;background:#FFFFFF}
@@ -44,7 +50,7 @@ input::placeholder{color:#8A857C}
   <div aria-hidden="true" style="position:absolute;z-index:-1;top:-180px;right:-160px;width:clamp(380px,46vw,720px);aspect-ratio:1;border-radius:50%;background:#FFE1D3;pointer-events:none"></div>
   <div aria-hidden="true" style="position:absolute;z-index:-1;top:120px;right:clamp(-260px,-12vw,-120px);width:clamp(420px,52vw,820px);aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 13px,#F2C7B4 13px 14px);opacity:0.7;pointer-events:none"></div>
   <div aria-hidden="true" style="position:absolute;z-index:-1;top:1180px;left:clamp(-340px,-18vw,-160px);width:clamp(460px,48vw,760px);aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(circle,#141414 0 1px,transparent 1px 11px);opacity:0.07;pointer-events:none"></div>
-  <div aria-hidden="true" style="position:absolute;z-index:-1;top:1260px;left:clamp(40px,10vw,180px);width:22px;height:22px;border-radius:50%;background:#FF5B2E;pointer-events:none"></div>
+  <div aria-hidden="true" style="position:absolute;z-index:-1;top:1260px;left:clamp(40px,10vw,180px);width:22px;height:22px;border-radius:50%;background:#1F3A5F;pointer-events:none"></div>
   <div aria-hidden="true" style="position:absolute;z-index:-1;bottom:820px;right:-120px;width:clamp(300px,34vw,520px);aspect-ratio:1;border-radius:50%;background:#FFF1B8;pointer-events:none"></div>
   <div aria-hidden="true" style="position:absolute;z-index:-1;bottom:-200px;left:50%;transform:translateX(-50%);width:clamp(700px,90vw,1400px);aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 17px,#F0E2D8 17px 18px);pointer-events:none"></div>
 </sc-if>
@@ -60,7 +66,7 @@ input::placeholder{color:#8A857C}
           <img src="/assets/face-stage-3.jpg" alt="" style="position:absolute;inset:0;width:100%;height:100%;display:block;opacity:{{ st3 }};transition:opacity 600ms ease">
           <img src="/assets/face-stage-4.jpg" alt="" style="position:absolute;inset:0;width:100%;height:100%;display:block;opacity:{{ st4 }};transition:opacity 600ms ease">
         </span>
-        <span style="font-family:'Bowlby One',sans-serif;font-size:20px;line-height:.92;text-transform:uppercase;display:flex;flex-direction:column"><span style="color:#8E2F1D">Ryan</span><span style="color:#141414">Montbleau</span></span>
+        <span style="font-family:'Bowlby One',sans-serif;font-size:20px;line-height:.92;text-transform:uppercase;display:flex;flex-direction:column"><span style="color:#7A2232">Ryan</span><span style="color:#141414">Montbleau</span></span>
       </a>
     </sc-if>
     <sc-if value="{{ logoOriginal }}" hint-placeholder-val="{{ false }}">
@@ -77,7 +83,7 @@ input::placeholder{color:#8A857C}
       <a href="/lyrics" style="text-decoration:none">Lyrics</a>
       <a href="https://stores.portmerch.com/ryanmontbleau/" target="_blank" style="text-decoration:none">Store</a>
       <a href="#contact" style="text-decoration:none">Contact</a>
-      <a href="#tour" style="text-decoration:none;background:#FF5B2E;color:#141414;padding:9px 16px;border-radius:999px;font-weight:600" style-hover="background:#141414;color:#FFFFFF">Tickets</a>
+      <a class="btn-primary" href="#tour" style="text-decoration:none;padding:9px 16px;border-radius:999px;font-weight:600">Tickets</a>
     </nav>
   </div>
 </header>
@@ -91,11 +97,11 @@ input::placeholder{color:#8A857C}
 <div class="hero-paint" role="img" aria-label="Painted portrait of Ryan Montbleau by Katie Swatland"></div>
 <section style="max-width:1320px;margin:0 auto;padding:clamp(32px,5vw,72px) clamp(20px,4vw,48px) clamp(56px,7vw,96px)">
   <div class="hero-copy">
-    <div style="font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:500;color:#8E2F1D">New album: Fine Lines</div>
+    <div style="font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:500;color:#7A2232">New album: Fine Lines</div>
     <h1 style="margin:0;font-weight:900;font-size:clamp(48px,6vw,96px);line-height:0.88;letter-spacing:-0.035em;text-transform:uppercase">Ryan<br>Montbleau</h1>
     <div style="display:flex;gap:12px;flex-wrap:wrap">
-      <a href="#tour" style="text-decoration:none;background:#FF5B2E;color:#141414;padding:14px 22px;border-radius:999px;font-weight:600;font-size:15px" style-hover="background:#141414;color:#FFFFFF">See tour dates</a>
-      <a href="#video" onClick="{{ playFeatured }}" style="text-decoration:none;border:1.5px solid #141414;color:#141414;padding:13px 22px;border-radius:999px;font-weight:600;font-size:15px" style-hover="background:#141414;color:#FFFFFF">Play "What's Inside"</a>
+      <a class="btn-primary" href="#tour" style="text-decoration:none;padding:13px 22px;border-radius:999px;font-weight:600;font-size:15px">See tour dates</a>
+      <a class="btn-secondary" href="#video" onClick="{{ playFeatured }}" style="text-decoration:none;padding:13px 22px;border-radius:999px;font-weight:600;font-size:15px">Play "What's Inside"</a>
     </div>
     <a href="https://hypeddit.com/ryanmontbleauband/whatsinside" target="_blank" style="display:flex;align-items:center;gap:14px;text-decoration:none;color:#141414;border-top:1px solid #E6E2DA;padding-top:20px;max-width:380px">
       <img src="https://static.wixstatic.com/media/c213c1_86adddb29bba4bca9af59692a40cb624~mv2.jpeg/v1/fill/w_200,h_200,al_c,q_80/whatsinside.jpeg" alt="What's Inside cover" style="width:52px;height:52px;border-radius:6px;display:block">
@@ -103,14 +109,14 @@ input::placeholder{color:#8A857C}
     </a>
   </div>
 </section>
-<span class="hero-credit" style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#8E2F1D">Painting by Katie Swatland</span>
+<span class="hero-credit" style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#7A2232">Painting by Katie Swatland</span>
 </sc-if>
 
 <sc-if value="{{ heroFull }}" hint-placeholder-val="{{ false }}">
 <section style="max-width:1320px;margin:0 auto;padding:clamp(28px,4vw,56px) clamp(20px,4vw,48px) clamp(56px,7vw,96px)">
   <h1 style="margin:0;font-weight:900;font-size:clamp(44px,9.4vw,138px);line-height:0.88;letter-spacing:-0.035em;text-transform:uppercase">Ryan Montbleau</h1>
   <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin:clamp(18px,2.4vw,28px) 0 clamp(20px,2.4vw,32px)">
-    <div style="font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:500;color:#8E2F1D">New album: Fine Lines</div>
+    <div style="font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:500;color:#7A2232">New album: Fine Lines</div>
   </div>
   <div style="position:relative;border-radius:20px;overflow:hidden;aspect-ratio:16/8;min-height:320px;background:#EDEAE4">
     <img src="https://static.wixstatic.com/media/c213c1_b50bb4d05e8f45d0868ee1958fe4735e~mv2.jpg/v1/fill/w_2200,h_1400,al_c/c213c1_b50bb4d05e8f45d0868ee1958fe4735e~mv2.jpg" alt="Ryan Montbleau" style="width:100%;height:100%;object-fit:cover;display:block">
@@ -120,7 +126,7 @@ input::placeholder{color:#8A857C}
         <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#6B675F;text-transform:uppercase;letter-spacing:0.06em">New single</span>
         <span style="font-weight:700;font-size:16px;color:#141414">What's Inside</span>
       </span>
-      <span style="margin-left:8px;width:36px;height:36px;border-radius:999px;background:#FF5B2E;display:flex;align-items:center;justify-content:center;font-size:13px;color:#141414">▶</span>
+      <span style="margin-left:8px;width:36px;height:36px;border-radius:999px;background:#1F3A5F;display:flex;align-items:center;justify-content:center;font-size:13px;color:#FFFFFF">▶</span>
     </a>
   </div>
 </section>
@@ -129,11 +135,11 @@ input::placeholder{color:#8A857C}
 <sc-if value="{{ heroSplit }}" hint-placeholder-val="{{ false }}">
 <section style="max-width:1320px;margin:0 auto;padding:clamp(28px,4vw,56px) clamp(20px,4vw,48px) clamp(56px,7vw,96px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(24px,4vw,56px);align-items:end">
   <div style="display:flex;flex-direction:column;gap:28px;padding-bottom:8px">
-    <div style="font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:500;color:#8E2F1D">New album: Fine Lines</div>
+    <div style="font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:500;color:#7A2232">New album: Fine Lines</div>
     <h1 style="margin:0;font-weight:900;font-size:clamp(52px,8vw,124px);line-height:0.88;letter-spacing:-0.035em;text-transform:uppercase">Ryan<br>Montbleau</h1>
     <div style="display:flex;gap:12px;flex-wrap:wrap">
-      <a href="#tour" style="text-decoration:none;background:#FF5B2E;color:#141414;padding:14px 22px;border-radius:999px;font-weight:600;font-size:15px" style-hover="background:#141414;color:#FFFFFF">See tour dates</a>
-      <a href="#video" onClick="{{ playFeatured }}" style="text-decoration:none;border:1.5px solid #141414;color:#141414;padding:13px 22px;border-radius:999px;font-weight:600;font-size:15px" style-hover="background:#141414;color:#FFFFFF">Play "What's Inside"</a>
+      <a class="btn-primary" href="#tour" style="text-decoration:none;padding:13px 22px;border-radius:999px;font-weight:600;font-size:15px">See tour dates</a>
+      <a class="btn-secondary" href="#video" onClick="{{ playFeatured }}" style="text-decoration:none;padding:13px 22px;border-radius:999px;font-weight:600;font-size:15px">Play "What's Inside"</a>
     </div>
   </div>
   <div style="border-radius:20px;overflow:hidden;aspect-ratio:4/5;background:#EDEAE4">
@@ -166,7 +172,7 @@ input::placeholder{color:#8A857C}
             <span style="font-weight:600;font-size:17px;line-height:1.25">{{ d.venue }}</span>
             <span style="font-size:14px;color:#6B675F">{{ d.city }} · {{ d.billing }}</span>
           </div>
-          <a href="{{ d.url }}" target="_blank" style="text-decoration:none;border:1.5px solid #141414;color:#141414;padding:9px 16px;border-radius:999px;font-weight:600;font-size:14px;white-space:nowrap" style-hover="background:#FF5B2E;border-color:#FF5B2E;color:#141414">{{ d.cta }}</a>
+          <a class="btn-secondary" href="{{ d.url }}" target="_blank" style="text-decoration:none;padding:9px 16px;border-radius:999px;font-weight:600;font-size:14px;white-space:nowrap">{{ d.cta }}</a>
         </div>
       </sc-for>
       <sc-if value="{{ loading }}" hint-placeholder-val="{{ true }}">
@@ -176,7 +182,7 @@ input::placeholder{color:#8A857C}
         <div style="border-top:1px solid #E6E2DA;padding:32px 0;display:flex;flex-direction:column;gap:14px;align-items:flex-start">
           <span style="font-weight:700;font-size:clamp(22px,2.2vw,28px);letter-spacing:-0.02em">No shows on the calendar right now.</span>
           <span style="font-size:16px;line-height:1.55;color:#4A4741;max-width:520px;text-wrap:pretty">New dates go up here as soon as they're announced. Follow Ryan on Bandsintown and you'll get an alert when he's playing near you.</span>
-          <a href="https://www.bandsintown.com/a/2911-ryan-montbleau" target="_blank" style="text-decoration:none;background:#FF5B2E;color:#141414;padding:12px 20px;border-radius:999px;font-weight:600;font-size:14px;margin-top:4px" style-hover="background:#141414;color:#FFFFFF">Follow on Bandsintown</a>
+          <a class="btn-primary" href="https://www.bandsintown.com/a/2911-ryan-montbleau" target="_blank" style="text-decoration:none;padding:12px 20px;border-radius:999px;font-weight:600;font-size:14px;margin-top:4px">Follow on Bandsintown</a>
         </div>
         <div style="display:flex;flex-direction:column;margin-top:8px">
           <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;text-transform:uppercase;letter-spacing:0.06em;color:#6B675F;padding-bottom:12px">Recently played</span>
@@ -201,18 +207,18 @@ input::placeholder{color:#8A857C}
 
 <div class="single-band">
 <img class="edge" src="/assets/edge-top.svg" alt="" aria-hidden="true">
-<div style="background:#FFE9DF">
+<div>
 <section id="music" style="max-width:1320px;margin:0 auto;padding:clamp(48px,6vw,96px) clamp(20px,4vw,48px);scroll-margin-top:70px">
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(28px,4vw,64px);align-items:center;position:relative;overflow:hidden;isolation:isolate">
     
     <div style="display:flex;justify-content:center"><img src="https://static.wixstatic.com/media/c213c1_86adddb29bba4bca9af59692a40cb624~mv2.jpeg/v1/fill/w_700,h_700,al_c,q_85/whatsinside.jpeg" alt="What's Inside single cover" style="width:min(100%,340px);aspect-ratio:1;object-fit:cover;display:block;transform:rotate(-2deg);border:10px solid #FFFFFF;box-shadow:0 12px 28px rgba(120,40,10,0.14)"></div>
     <div style="display:flex;flex-direction:column;gap:20px">
       <h2 style="margin:0;font-weight:900;font-size:clamp(44px,6vw,88px);letter-spacing:-0.035em;line-height:0.9">New single</h2>
-      <p style="margin:0;max-width:460px;font-size:17px;line-height:1.55;color:#3B2E28;text-wrap:pretty">This is the first song out from Ryan's new record, Fine Lines.</p>
+      <p style="margin:0;max-width:460px;font-size:17px;line-height:1.55;color:#3A3F47;text-wrap:pretty">This is the first song out from Ryan's new record, Fine Lines.</p>
       <div style="display:flex;gap:10px;flex-wrap:wrap">
-        <a href="https://open.spotify.com/artist/5Q2ZtOZ0vOdtcjGDOq6ZQc" target="_blank" style="text-decoration:none;background:#141414;color:#FFFFFF;padding:12px 20px;border-radius:999px;font-weight:600;font-size:14px" style-hover="background:#FF5B2E;color:#141414">Spotify</a>
-        <a href="https://music.apple.com/artist/327150545" target="_blank" style="text-decoration:none;background:#FFFFFF;color:#141414;padding:12px 20px;border-radius:999px;font-weight:600;font-size:14px" style-hover="background:#141414;color:#FFFFFF">Apple Music</a>
-        <a href="https://hypeddit.com/ryanmontbleauband/whatsinside" target="_blank" style="text-decoration:none;background:#FFFFFF;color:#141414;padding:12px 20px;border-radius:999px;font-weight:600;font-size:14px" style-hover="background:#141414;color:#FFFFFF">Other services</a>
+        <a class="btn-primary" href="https://open.spotify.com/artist/5Q2ZtOZ0vOdtcjGDOq6ZQc" target="_blank" style="text-decoration:none;padding:12px 20px;border-radius:999px;font-weight:600;font-size:14px">Spotify</a>
+        <a class="btn-secondary" href="https://music.apple.com/artist/327150545" target="_blank" style="text-decoration:none;padding:12px 20px;border-radius:999px;font-weight:600;font-size:14px">Apple Music</a>
+        <a class="btn-secondary" href="https://hypeddit.com/ryanmontbleauband/whatsinside" target="_blank" style="text-decoration:none;padding:12px 20px;border-radius:999px;font-weight:600;font-size:14px">Other services</a>
       </div>
     </div>
   </div>
@@ -240,7 +246,7 @@ input::placeholder{color:#8A857C}
         <button onClick="{{ play }}" style="position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;cursor:pointer;background:#141414">
           <img src="{{ current.thumb }}" alt="{{ current.title }}" style="width:100%;height:100%;object-fit:cover;display:block">
           <span style="position:absolute;left:clamp(16px,2.4vw,32px);bottom:clamp(16px,2.4vw,32px);display:flex;align-items:center;gap:14px;text-align:left">
-            <span style="width:64px;height:64px;border-radius:999px;background:#FF5B2E;display:flex;align-items:center;justify-content:center;font-size:20px;color:#141414">▶</span>
+            <span style="width:64px;height:64px;border-radius:999px;background:#1F3A5F;display:flex;align-items:center;justify-content:center;font-size:20px;color:#FFFFFF">▶</span>
             <span style="background:#FFFFFF;color:#141414;padding:8px 14px;border-radius:10px;font:600 16px 'Archivo',sans-serif">{{ current.title }}</span>
           </span>
         </button>
@@ -308,18 +314,18 @@ input::placeholder{color:#8A857C}
 </sc-if>
 
 <section id="contact" style="max-width:1320px;margin:0 auto;padding:clamp(72px,9vw,128px) clamp(20px,4vw,48px);scroll-margin-top:70px">
-  <div style="background-color:#141414;overflow:hidden;background-image:radial-gradient(circle at 100% 0%,#FF5B2E 0 90px,transparent 91px),repeating-radial-gradient(circle at 100% 0%,transparent 0 120px,#2A2825 120px 121px,transparent 121px 140px);color:#FFFFFF;border-radius:24px;padding:clamp(28px,5vw,64px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(36px,5vw,72px)">
+  <div style="background-color:#141414;overflow:hidden;background-image:radial-gradient(circle at 100% 0%,#7A2232 0 90px,transparent 91px),repeating-radial-gradient(circle at 100% 0%,transparent 0 120px,#2A2825 120px 121px,transparent 121px 140px);color:#FFFFFF;border-radius:24px;padding:clamp(28px,5vw,64px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(36px,5vw,72px)">
     <div style="display:flex;flex-direction:column;gap:18px">
       <h2 style="margin:0;font-weight:800;font-size:clamp(32px,3.8vw,52px);letter-spacing:-0.03em;line-height:0.95">Hear about new shows first</h2>
       <p style="margin:0;font-size:16px;line-height:1.55;color:#C9C5BD;max-width:420px">A few emails a year. Tour announcements, new music, the odd story from the road.</p>
       <sc-if value="{{ notSubscribed }}" hint-placeholder-val="{{ true }}">
         <form onSubmit="{{ subscribe }}" style="display:flex;gap:8px;flex-wrap:wrap;max-width:480px;margin-top:6px">
-          <input type="email" required="true" placeholder="you@example.com" value="{{ email }}" onChange="{{ setEmail }}" style="flex:1 1 220px;min-width:0;font:inherit;font-size:16px;padding:14px 18px;border-radius:999px;border:1.5px solid #3A3833;background:#1F1E1B;color:#FFFFFF;outline:none" style-focus="border-color:#FF5B2E">
-          <button type="submit" style="font:inherit;font-size:15px;font-weight:600;padding:14px 22px;border-radius:999px;border:0;background:#FF5B2E;color:#141414;cursor:pointer" style-hover="background:#FFFFFF">Sign up</button>
+          <input type="email" required="true" placeholder="you@example.com" value="{{ email }}" onChange="{{ setEmail }}" style="flex:1 1 220px;min-width:0;font:inherit;font-size:16px;padding:14px 18px;border-radius:999px;border:1.5px solid #3A3833;background:#1F1E1B;color:#FFFFFF;outline:none" style-focus="border-color:#A9BEDA">
+          <button class="btn-primary" type="submit" style="font:inherit;font-size:15px;font-weight:600;padding:13px 22px;border-radius:999px;cursor:pointer">Sign up</button>
         </form>
       </sc-if>
       <sc-if value="{{ subscribed }}" hint-placeholder-val="{{ false }}">
-        <p style="margin:6px 0 0;font-size:17px;font-weight:600;color:#FF8A66">Thanks. You're on the list.</p>
+        <p style="margin:6px 0 0;font-size:17px;font-weight:600;color:#A9BEDA">Thanks. You're on the list.</p>
       </sc-if>
     </div>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:28px;align-content:start">
@@ -331,10 +337,6 @@ input::placeholder{color:#8A857C}
       <div style="display:flex;flex-direction:column;gap:8px">
         <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;text-transform:uppercase;letter-spacing:0.06em;color:#9A958C">Ryan</span>
         <a href="mailto:ryan@ryanmontbleau.com" style="color:#FFFFFF;font-size:15px;word-break:break-word">ryan@ryanmontbleau.com</a>
-      </div>
-      <div style="display:flex;flex-direction:column;gap:8px">
-        <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;text-transform:uppercase;letter-spacing:0.06em;color:#9A958C">Mail</span>
-        <span style="font-size:15px;line-height:1.5">P.O. Box 3286<br>Burlington, VT 05408</span>
       </div>
     </div>
   </div>
