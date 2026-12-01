@@ -1,6 +1,6 @@
 <!doctype html>
 <meta charset="utf-8">
-<title>Color directions · Ryan Montbleau</title>
+<title>Blue directions · Ryan Montbleau</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;800&family=IBM+Plex+Mono:wght@500&display=swap">
 <style>
@@ -15,23 +15,29 @@ body{display:flex;flex-direction:column;font-family:'Archivo',sans-serif;backgro
 iframe{flex:1;width:100%;border:0;background:#fff}
 </style>
 <div class="bar">
-  <h1>Color directions</h1>
+  <h1>Blue directions</h1>
   <div id="opts" style="display:contents"></div>
   <p class="note" id="note"></p>
 </div>
 <iframe id="f" src="/"></iframe>
 <script>
 const P = [
-  {name:'Current (orange)', a:'#FF5B2E', on:'#141414', d:'#8E2F1D', t:'#FFE9DF', note:'What\'s live now: orange buttons, brick-rust logo, peach band.'},
-  {name:'Hat olive', a:'#5E6B2C', on:'#FFFFFF', d:'#4A5523', t:'#EEF0DE', note:'Pulled from the green of his hat in Katie\'s painting. Earthy, but reads green, not brown.'},
-  {name:'Maroon', a:'#7A2232', on:'#FFFFFF', d:'#7A2232', t:'#F6E6E6', note:'Deep wine red for buttons and logo, soft blush band. Warm and a little moody.'},
-  {name:'Denim blue', a:'#2F5D8A', on:'#FFFFFF', d:'#1F3F63', t:'#E4EDF6', note:'A worn-in blue. Cool against the warm painting, so the art really pops.'},
-  {name:'Pine green', a:'#2E6A55', on:'#FFFFFF', d:'#1F4A3C', t:'#E3EFE9', note:'A cooler, deeper green than the hat. Calm and natural.'},
-  {name:'Olive + maroon', a:'#5E6B2C', on:'#FFFFFF', d:'#7A2232', t:'#F1EFE2', note:'Mix: olive buttons, maroon logo. Both colors live in the painting.'},
-  {name:'Blue + olive', a:'#2F5D8A', on:'#FFFFFF', d:'#4A5523', t:'#ECEFE0', note:'Mix: denim buttons, olive logo and band. Blues and greens together.'},
+  {name:'Current (orange)', a:'#FF5B2E', on:'#141414', d:'#8E2F1D', t:'#FFE9DF', note:'What\'s live now, for comparison.'},
+  {name:'Denim', a:'#2F5D8A', on:'#FFFFFF', d:'#1F3F63', t:'#E4EDF6', note:'A worn-in, mid-tone blue. Relaxed and classic.'},
+  {name:'Navy', a:'#1F3A5F', on:'#FFFFFF', d:'#1F3A5F', t:'#E6ECF3', note:'Deep and serious, almost ink. Very grounded.'},
+  {name:'Slate', a:'#4A6788', on:'#FFFFFF', d:'#33475E', t:'#E8ECF0', note:'Gray-blue, like a stormy sky. Quiet and understated.'},
+  {name:'Cobalt', a:'#2C55B0', on:'#FFFFFF', d:'#1E3D80', t:'#E5EBFA', note:'Brighter, more saturated blue. The most energetic option.'},
+  {name:'Petrol', a:'#1F6275', on:'#FFFFFF', d:'#174654', t:'#E1EEF1', note:'Blue leaning toward green. Bridges his love of blues and greens.'},
+  {name:'Cornflower', a:'#7FA3D6', on:'#141414', d:'#2F5D8A', t:'#EAF1FB', note:'Light, airy blue with dark button text. Soft and sunny.'},
+  {name:'Denim + olive', a:'#2F5D8A', on:'#FFFFFF', d:'#4A5523', t:'#EEF0DE', note:'Denim buttons, olive logo and labels (the hat green), pale sage band.'},
+  {name:'Navy + olive', a:'#1F3A5F', on:'#FFFFFF', d:'#4A5523', t:'#EEF0DE', note:'Navy buttons, olive logo and labels, pale sage band.'},
+  {name:'Olive + denim', a:'#5E6B2C', on:'#FFFFFF', d:'#2F5D8A', t:'#E4EDF6', note:'Flipped: olive buttons, denim logo and labels, pale blue band.'},
+  {name:'Denim + maroon', a:'#2F5D8A', on:'#FFFFFF', d:'#7A2232', t:'#E4EDF6', note:'Denim buttons and band, maroon logo and labels.'},
+  {name:'Navy + maroon', a:'#1F3A5F', on:'#FFFFFF', d:'#7A2232', t:'#F4E8E8', note:'Navy buttons, maroon logo and labels, blush band.'},
+  {name:'Slate + maroon', a:'#4A6788', on:'#FFFFFF', d:'#7A2232', t:'#E8ECF0', note:'Slate buttons and band, maroon logo and labels. Muted and warm-cool.'},
 ];
 const f = document.getElementById('f'), opts = document.getElementById('opts'), note = document.getElementById('note');
-let cur = 0, edgeSrc = {};
+let cur = 1, edgeSrc = {};
 function css(p){return `
 [style*="background: rgb(255, 91, 46)"]{background:${p.a}!important;color:${p.on}!important;border-color:${p.a}!important}
 [style*="background: rgb(255, 91, 46)"] *{color:${p.on}!important}
