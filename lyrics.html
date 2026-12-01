@@ -13,6 +13,37 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=IBM+Plex+Mono:wght@400;500&family=Bowlby+One&display=swap" rel="stylesheet">
 <style>
+.lyr-head{display:grid;grid-template-columns:1fr;gap:clamp(28px,4vw,56px);align-items:center;margin-bottom:clamp(36px,5vw,64px)}
+@media (min-width:760px){.lyr-head{grid-template-columns:minmax(0,1fr) minmax(0,400px)}}
+.notebook{justify-self:center;width:min(100%,400px);padding:12px 12px 0;background:#FFFFFF;border:0;cursor:pointer;transform:rotate(2deg);box-shadow:0 1px 2px rgba(20,24,32,.12),0 14px 30px rgba(20,24,32,.14);transition:transform .2s ease;font:inherit;text-align:left}
+.notebook:hover{transform:rotate(.5deg) scale(1.01)}
+.notebook img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover}
+.notebook-cap{display:block;font-family:'IBM Plex Mono',monospace;font-size:11px;color:#6B675F;padding:11px 2px 13px}
+.notebook:hover .notebook-cap{color:#7A2232}
+
+.song-index{columns:4 220px;column-gap:clamp(24px,4vw,56px)}
+.song-group{break-inside:avoid;border-top:1px solid #E6E2DA;padding:12px 0 22px;display:flex;flex-direction:column;align-items:flex-start}
+.song-letter{margin:0 0 6px;font-weight:900;font-size:22px;letter-spacing:-0.02em;color:#7A2232}
+.song-link{font:inherit;font-size:17px;line-height:1.3;text-align:left;background:none;border:0;padding:5px 0;cursor:pointer;color:#141414;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:4px;transition:text-decoration-color .15s,color .15s}
+.song-link:hover,.song-link:focus-visible{color:#1F3A5F;text-decoration-color:#1F3A5F}
+.lb{position:fixed;inset:0;z-index:100;background:rgba(20,24,32,.55);overflow-y:auto;overscroll-behavior:contain;padding:clamp(56px,8vh,96px) 16px;animation:lbIn .2s ease}
+@keyframes lbIn{from{opacity:0}to{opacity:1}}
+.lb-close{position:fixed;top:14px;right:16px;z-index:101;width:44px;height:44px;border-radius:50%;border:0;background:#FFFFFF;color:#141414;font:400 28px/1 'Archivo',sans-serif;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.2)}
+.lb-close:hover{background:#7A2232;color:#FFFFFF}
+.single-wrap{--eh:clamp(36px,4.6vw,80px);position:relative;filter:drop-shadow(0 0 .6px rgba(42,58,85,.45)) drop-shadow(0 3px 3px rgba(42,58,85,.16)) drop-shadow(0 -3px 3px rgba(42,58,85,.16))}
+.single-rim{background:#FFFFFF;-webkit-mask:url('/assets/tear-top.svg') top/100% var(--eh) no-repeat,linear-gradient(#000,#000) center/100% calc(100% - 2*var(--eh) + 2px) no-repeat,url('/assets/tear-bottom.svg') bottom/100% var(--eh) no-repeat;mask:url('/assets/tear-top.svg') top/100% var(--eh) no-repeat,linear-gradient(#000,#000) center/100% calc(100% - 2*var(--eh) + 2px) no-repeat,url('/assets/tear-bottom.svg') bottom/100% var(--eh) no-repeat}
+.single-band{padding:var(--eh) 0;background-color:#F9F9F6;background-image:repeating-linear-gradient(180deg,transparent 0 31px,#C3D3E8 31px 32px);-webkit-mask:url('/assets/tear-top-inner.svg') top/100% var(--eh) no-repeat,linear-gradient(#000,#000) center/100% calc(100% - 2*var(--eh) + 2px) no-repeat,url('/assets/tear-bottom-inner.svg') bottom/100% var(--eh) no-repeat;mask:url('/assets/tear-top-inner.svg') top/100% var(--eh) no-repeat,linear-gradient(#000,#000) center/100% calc(100% - 2*var(--eh) + 2px) no-repeat,url('/assets/tear-bottom-inner.svg') bottom/100% var(--eh) no-repeat}
+.lb-paper{--eh:32px;max-width:680px;margin:0 auto;cursor:auto}
+.lb-paper .single-band{background-image:linear-gradient(90deg,transparent 0 clamp(40px,8vw,72px),rgba(122,34,50,.35) clamp(40px,8vw,72px) calc(clamp(40px,8vw,72px) + 1px),transparent 0),repeating-linear-gradient(180deg,transparent 0 31px,#C3D3E8 31px 32px)}
+.lb-body{padding:32px clamp(20px,4vw,40px) 32px calc(clamp(40px,8vw,72px) + clamp(16px,3vw,28px));display:flex;flex-direction:column}
+.lb-kicker{font:500 12px/32px 'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.08em;color:#6B675F}
+.lb-title{margin:0 0 32px;font-weight:900;font-size:clamp(34px,5vw,52px);line-height:64px;letter-spacing:-0.03em;text-wrap:balance}
+.lb-lyrics{display:flex;flex-direction:column;gap:32px}
+.lb-lyrics p{margin:0;white-space:pre-line;font-size:17px;line-height:32px;color:#2A2824}
+.lb-nav{display:flex;justify-content:space-between;gap:16px;margin-top:32px;border-top:1px solid #C3D3E8}
+.lb-nav button{font:inherit;font-size:14px;font-weight:600;line-height:32px;background:none;border:0;padding:0;cursor:pointer;color:#1F3A5F;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lb-nav button:hover{color:#7A2232}
+
 .logo-face img{position:absolute;inset:0;width:100%;height:100%;display:block}
 .logo-face .s2{animation:logo2 8.5s infinite}.logo-face .s3{animation:logo3 8.5s infinite}.logo-face .s4{animation:logo4 8.5s infinite}
 @keyframes logo2{0%,8.2%{opacity:0}15.3%,93%{opacity:1}100%{opacity:0}}
@@ -62,70 +93,68 @@ input::placeholder{color:#8A857C}
 </header>
 
 <main style="max-width:1320px;margin:0 auto;padding:clamp(36px,5vw,72px) clamp(20px,4vw,48px) clamp(72px,9vw,120px)">
-  <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(28px,4vw,48px)">
-    <div style="display:flex;flex-direction:column;gap:14px">
+  <div class="lyr-head">
+    <div style="display:flex;flex-direction:column;gap:18px;min-width:0">
       <span style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:#6B675F">{{ countLabel }}</span>
       <h1 style="margin:0;font-weight:900;font-size:clamp(56px,9vw,128px);line-height:0.88;letter-spacing:-0.035em;text-transform:uppercase">Lyrics</h1>
+      <p style="margin:0;max-width:440px;font-size:16px;line-height:1.55;color:#4A4741">Every song, straight from the notebook. Pick a title to read the words.</p>
+      <label style="display:flex;align-items:center;gap:10px;max-width:360px;border:1.5px solid #7A2232;border-radius:999px;padding:0 18px;background:#FFFFFF;margin-top:6px">
+        <span style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:#7A2232">Find</span>
+        <input type="search" placeholder="Song title" value="{{ q }}" onChange="{{ setQ }}" style="flex:1;min-width:0;font:inherit;font-size:16px;padding:13px 0;border:0;outline:none;background:transparent;color:#141414">
+      </label>
     </div>
-    <label style="display:flex;align-items:center;gap:10px;flex:0 1 360px;min-width:240px;border:1.5px solid #141414;border-radius:999px;padding:0 18px;background:#FFFFFF">
-      <span style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:#6B675F">Find</span>
-      <input type="search" placeholder="Song title" value="{{ q }}" onChange="{{ setQ }}" style="flex:1;min-width:0;font:inherit;font-size:16px;padding:13px 0;border:0;outline:none;background:transparent;color:#141414">
-    </label>
+    <button class="notebook" onClick="{{ openFeatured }}" aria-label="Read the lyrics to 75 And Sunny">
+      <img src="/assets/notebook-75.jpg" alt="Ryan's handwritten notebook page with an early draft of 75 And Sunny">
+      <span class="notebook-cap">From the notebook: an early draft of “75 And Sunny” →</span>
+    </button>
   </div>
 
-  <div style="display:flex;flex-wrap:wrap-reverse;gap:clamp(32px,5vw,72px);align-items:flex-end">
+  <div class="song-index">
+    <sc-for list="{{ groups }}" as="g" hint-placeholder-count="4">
+      <section class="song-group">
+        <h2 class="song-letter">{{ g.letter }}</h2>
+        <sc-for list="{{ g.songs }}" as="s" hint-placeholder-count="3">
+          <button class="song-link" onClick="{{ s.select }}">{{ s.title }}</button>
+        </sc-for>
+      </section>
+    </sc-for>
+  </div>
+  <sc-if value="{{ noResults }}" hint-placeholder-val="{{ false }}">
+    <p style="margin:0;border-top:1px solid #E6E2DA;padding-top:20px;font-size:16px;color:#4A4741">No songs match "{{ q }}".</p>
+  </sc-if>
+</main>
 
-    <div style="flex:1 1 260px;max-width:100%;display:flex;flex-direction:column;gap:28px;min-width:0;align-self:flex-start">
-      <sc-for list="{{ groups }}" as="g" hint-placeholder-count="4">
-        <div style="display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;border-top:1px solid #E6E2DA;padding-top:14px">
-          <span style="font-weight:900;font-size:22px;letter-spacing:-0.02em;color:#7A2232">{{ g.letter }}</span>
-          <div style="display:flex;flex-direction:column;gap:2px">
-            <sc-for list="{{ g.songs }}" as="s" hint-placeholder-count="3">
-              <button onClick="{{ s.select }}" style="{{ s.style }}" style-hover="background:#E6ECF3">{{ s.title }}</button>
-            </sc-for>
-          </div>
-        </div>
-      </sc-for>
-      <sc-if value="{{ noResults }}" hint-placeholder-val="{{ false }}">
-        <p style="margin:0;border-top:1px solid #E6E2DA;padding-top:20px;font-size:16px;color:#4A4741">No songs match "{{ q }}".</p>
-      </sc-if>
-    </div>
-
-    <article style="flex:999 1 440px;min-width:0;max-width:100%;align-self:flex-end;position:sticky;top:96px;background:#FFFFFF;border:1.5px solid #141414;border-radius:20px;overflow:hidden">
-      <div style="display:flex;align-items:stretch;border-bottom:2px dashed #141414">
-        <div style="flex:1;min-width:0;padding:clamp(20px,3vw,36px);display:flex;flex-direction:column;gap:10px">
-          <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;text-transform:uppercase;letter-spacing:0.08em;color:#6B675F">{{ position }}</span>
-          <h2 style="margin:0;font-weight:800;font-size:clamp(32px,4vw,56px);letter-spacing:-0.03em;line-height:0.98;text-wrap:balance">{{ current.title }}</h2>
-        </div>
-        <span aria-hidden="true" style="width:56px;flex-shrink:0;border-left:2px dashed #141414;background:linear-gradient(90deg,#141414 0 2px,transparent 2px 4px,#141414 4px 5px,transparent 5px 8px,#141414 8px 11px,transparent 11px 12px,#141414 12px 13px,transparent 13px 16px,#141414 16px 18px,transparent 18px 19px,#141414 19px 20px,transparent 20px 23px,#141414 23px 24px) center/24px 56% no-repeat"></span>
-      </div>
-      <div style="padding:clamp(20px,3vw,36px);min-height:360px">
+<sc-if value="{{ open }}" hint-placeholder-val="{{ false }}">
+  <div class="lb" onClick="{{ backdrop }}">
+    <button class="lb-close" onClick="{{ close }}" aria-label="Close lyrics">×</button>
+    <div class="single-wrap lb-paper" role="dialog" aria-modal="true" aria-label="{{ current.title }} lyrics"><div class="single-rim"><div class="single-band">
+      <div class="lb-body">
+        <span class="lb-kicker">{{ position }}</span>
+        <h2 class="lb-title">{{ current.title }}</h2>
         <sc-if value="{{ hasLyrics }}" hint-placeholder-val="{{ false }}">
-          <div style="display:flex;flex-direction:column;gap:24px;max-width:560px">
+          <div class="lb-lyrics">
             <sc-for list="{{ stanzas }}" as="st" hint-placeholder-count="3">
-              <p style="margin:0;white-space:pre-line;font-size:18px;line-height:1.65;color:#2A2824">{{ st }}</p>
+              <p>{{ st }}</p>
             </sc-for>
           </div>
         </sc-if>
         <sc-if value="{{ noLyrics }}" hint-placeholder-val="{{ true }}">
-          <div style="display:flex;flex-direction:column;gap:12px;max-width:440px">
-            <span style="font-weight:700;font-size:20px;letter-spacing:-0.01em">Lyrics coming soon.</span>
-            <span style="font-size:16px;line-height:1.55;color:#4A4741;text-wrap:pretty">We're still moving the words for this one over. You can read them on the old site for now, or listen on Spotify.</span>
-            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:6px">
-              <a class="btn-primary" href="{{ current.url }}" target="_blank" style="text-decoration:none;padding:11px 18px;border-radius:999px;font-weight:600;font-size:14px">Read the lyrics</a>
-              <a class="btn-secondary" href="{{ spotifyUrl }}" target="_blank" style="text-decoration:none;padding:10px 18px;border-radius:999px;font-weight:600;font-size:14px">Listen on Spotify</a>
+          <div class="lb-lyrics">
+            <p><strong>Lyrics coming soon.</strong> We're still moving the words for this one over. You can read them on the old site for now, or listen on Spotify.</p>
+            <div style="display:flex;gap:10px;flex-wrap:wrap">
+              <a class="btn-primary" href="{{ current.url }}" target="_blank" style="text-decoration:none;padding:9px 18px;border-radius:999px;font-weight:600;font-size:14px">Read on the old site</a>
+              <a class="btn-secondary" href="{{ spotifyUrl }}" target="_blank" style="text-decoration:none;padding:9px 18px;border-radius:999px;font-weight:600;font-size:14px">Listen on Spotify</a>
             </div>
           </div>
         </sc-if>
+        <div class="lb-nav">
+          <button onClick="{{ prev }}">← {{ prevTitle }}</button>
+          <button onClick="{{ next }}" style="text-align:right">{{ nextTitle }} →</button>
+        </div>
       </div>
-      <div style="display:flex;justify-content:space-between;gap:12px;border-top:1px solid #E6E2DA;padding:14px clamp(20px,3vw,36px)">
-        <button onClick="{{ prev }}" style="font:inherit;font-size:14px;font-weight:600;background:none;border:0;padding:6px 0;cursor:pointer;color:#141414;text-align:left;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" style-hover="color:#7A2232">← {{ prevTitle }}</button>
-        <button onClick="{{ next }}" style="font:inherit;font-size:14px;font-weight:600;background:none;border:0;padding:6px 0;cursor:pointer;color:#141414;text-align:right;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" style-hover="color:#7A2232">{{ nextTitle }} →</button>
-      </div>
-    </article>
-
+    </div></div></div>
   </div>
-</main>
+</sc-if>
 
 <footer style="max-width:1320px;margin:0 auto;padding:0 clamp(20px,4vw,48px) 40px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;font-size:14px">
   <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
@@ -148,25 +177,51 @@ const SONGS = [
 ].map(([title, slug]) => ({ title, url: BASE + slug }));
 
 // Paste lyrics here keyed by exact song title; blank lines separate stanzas.
-const LYRICS = {};
+const LYRICS = {
+"75 And Sunny": "I’d had a bad night\nI mean a night so bad, I thought I was king of the world\nAnd I drank ‘til daylight\nI mean I never stopped once until my hands finally fell\nAnd I fought my daytime self with a mighty dose of, “Hey, look at night time me!”\nAnd I never do win that battle, but I fight it over and over and over it seems\n\nAnd I saw an old man\nSmiling on a park bench feeding the pigeons\nMy head was spinning\nAnd as my young body ached I wished for an old man’s vision\nAnd I watched the way he moved--slow, serene and lucky to be alive\nAnd I thought to myself, “I’m never gonna make it that far with too many more nights like last night.”\n\nAnd I’d rather be 75 and sunny\nThan acting like I’m 17 and freezing again\nI’d rather be up early in the morning\nThan up late at night erasing memories of where I’ve been\nOr to be through at 52 someday stone-faced and bleary-eyed\nYou’d better believe I’m living for the moment but my moment’s growing bigger by and by\n\nAnd I’ve got a best friend\nShe don’t drink or smoke like I’ve been known to\nShe’s got religion\nAnd she’s a one-woman dynamo and lights up every room she goes to\nAnd she says the light that’s there won’t go nowhere, no way\nShe don’t spend every second smiling, but she’s learning something exciting every day\n\nShe’d rather be 75 and sunny\nThan 29 with a chance of showers all the time\nShe’d rather be old as dirt\nThan new as any $9 bottle of wine\nOr to be thawed at 35, mama, stoned with her back to the wind\nYou better believe she’s living for the moment but her moment is the whole damn thing\n\nAnd I see these spin kids\nDouble wide-eyed rolling and rolling and tumbling\nThey’re roaming in inches\nTaking the high dive approach and screaming towards the water\nTheir hearts race a million miles as they buy another smile from a jar\nTheir bodies are screaming for the water and, you know, I just hope they can make it that far\n\nI hope they’re 75 and sunny\nNot 29 with a chance of flurries all the time\nI hope we’re all old as dirt\nNot new as every $25 ride that we try\nOr to be thawed at 35, mama, stoned with our backs to the wind\nYou’d better believe I’m living for the moment, but my moment, son, is the whole damn thing\n\nAnd I say I’d rather be 75, oh, how nice, how easy for me to say\nI’ve never broken a bone in my life, let alone had my heart or a hip replaced\nAnd I keep this furious pace\nAnd I still feel so good and strong\nAnd I still get tempted for a taste\nJust a taste\nTo keep me going, going, going, going\nGone\n\nBut I’ve got a notion\nThat everything I’ve leaned has been coming ‘round\nAnd my devotion to the new thing and the next thing and the hip thing is slowing down\nAnd I’ve got a light in here, won’t go nowhere, no way\nAnd I don’t spend every second smiling\nBut I’m excited for every day\n\n‘Cause I’d rather be 75 and sunny\nThan 29 with a chance of showers all the time\nI’d rather be old and in the way than this year’s new kid running for my life\nOr to be thawed at 35, mama, stone-faced and bleary-eyed\nYou better believe I’m living for the moment, but my moment\nYou better believe I’m living for the moment, but these moment\nYou better believe I’m living for the moment, but my moment’s growing bigger by and by\n\nBy and by"
+};
 
 const letterOf = t => { const c = t.replace(/^[^A-Za-z0-9]+/, '').charAt(0).toUpperCase(); return /[0-9]/.test(c) ? '#' : c; };
-const BTN = 'font:inherit;font-size:17px;text-align:left;border:0;border-radius:8px;padding:7px 10px;margin-left:-10px;cursor:pointer;line-height:1.3;';
 
 class Component extends DCLogic {
-  state = { idx: 0, q: '' };
+  state = { idx: null, q: '' };
 
   componentDidMount() {
+    this.onKey = e => {
+      if (this.state.idx === null) return;
+      if (e.key === 'Escape') this.close();
+      else if (e.key === 'ArrowRight') this.go(this.state.idx + 1);
+      else if (e.key === 'ArrowLeft') this.go(this.state.idx - 1);
+    };
+    this.onHash = () => this.fromHash();
+    window.addEventListener('keydown', this.onKey);
+    window.addEventListener('hashchange', this.onHash);
+    this.fromHash();
+  }
+  componentWillUnmount() {
+    window.removeEventListener('keydown', this.onKey);
+    window.removeEventListener('hashchange', this.onHash);
+    document.documentElement.style.overflow = '';
+  }
+  fromHash() {
     const h = decodeURIComponent((location.hash || '').slice(1));
     const i = SONGS.findIndex(s => s.title === h);
-    if (i >= 0) this.setState({ idx: i });
+    if (i >= 0) this.open(i, false); else if (this.state.idx !== null) this.close(false);
   }
-
-  go(i) {
+  open(i, push = true) {
     const n = (i + SONGS.length) % SONGS.length;
+    if (this.state.idx === null) this.lastFocus = document.activeElement;
     this.setState({ idx: n });
-    try { history.replaceState(null, '', '#' + encodeURIComponent(SONGS[n].title)); } catch (e) {}
-    if (window.innerWidth < 900) window.scrollTo({ top: 0, behavior: 'smooth' });
+    document.documentElement.style.overflow = 'hidden';
+    if (push) { try { history.replaceState(null, '', '#' + encodeURIComponent(SONGS[n].title)); } catch (e) {} }
+    setTimeout(() => { const lb = document.querySelector('.lb'); if (lb) lb.scrollTop = 0; const c = document.querySelector('.lb-close'); if (c) c.focus({ preventScroll: true }); }, 0);
+  }
+  go(i) { this.open(i); }
+  close(push = true) {
+    this.setState({ idx: null });
+    document.documentElement.style.overflow = '';
+    if (push) { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }
+    if (this.lastFocus && this.lastFocus.focus) this.lastFocus.focus({ preventScroll: true });
   }
 
   renderVals() {
@@ -178,26 +233,30 @@ class Component extends DCLogic {
       const L = letterOf(s.title);
       let g = groups[groups.length - 1];
       if (!g || g.letter !== L) { g = { letter: L, songs: [] }; groups.push(g); }
-      const on = i === idx;
-      g.songs.push({ title: s.title, select: () => this.go(i), style: BTN + (on ? 'background:#141414;color:#FFFFFF;font-weight:600' : 'background:transparent;color:#141414;font-weight:400') });
+      g.songs.push({ title: s.title, select: () => this.open(i) });
     });
-    const cur = SONGS[idx];
+    const k = idx === null ? 0 : idx;
+    const cur = SONGS[k];
     const text = LYRICS[cur.title];
     return {
       q, setQ: e => this.setState({ q: e.target.value }),
       countLabel: `${SONGS.length} songs`,
       groups,
       noResults: groups.length === 0,
+      open: idx !== null,
       current: cur,
-      position: `Song ${idx + 1} of ${SONGS.length}`,
+      position: `Song ${k + 1} of ${SONGS.length}`,
       hasLyrics: !!text,
       noLyrics: !text,
       stanzas: text ? text.trim().split(/\n\s*\n/) : [],
       spotifyUrl: 'https://open.spotify.com/search/' + encodeURIComponent('Ryan Montbleau ' + cur.title),
-      prevTitle: SONGS[(idx - 1 + SONGS.length) % SONGS.length].title,
-      nextTitle: SONGS[(idx + 1) % SONGS.length].title,
-      prev: () => this.go(idx - 1),
-      next: () => this.go(idx + 1)
+      prevTitle: SONGS[(k - 1 + SONGS.length) % SONGS.length].title,
+      nextTitle: SONGS[(k + 1) % SONGS.length].title,
+      prev: () => this.go(k - 1),
+      next: () => this.go(k + 1),
+      openFeatured: () => this.open(SONGS.findIndex(x => x.title === '75 And Sunny')),
+      close: () => this.close(),
+      backdrop: e => { if (e.target === e.currentTarget) this.close(); }
     };
   }
 }
