@@ -23,20 +23,26 @@ iframe{flex:1;width:100%;border:0;background:#fff}
 <script>
 const P = [
   {name:'Current', fam:null, note:'What\'s live now: Bowlby One logo, Archivo headers.'},
+  {name:'Broadsheet', fam:"'broadsheet',serif", w:400, logo:"'broadsheet',serif", lw:400, ls:'0', note:'Broadsheet throughout, the one Ryan liked. 18th-century newspaper type.'},
+  {name:'Broadsheet + New Spirit', fam:"'new-spirit',serif", w:700, logo:"'broadsheet',serif", lw:400, ls:'0', note:'Broadsheet logo with New Spirit headers: old newspaper masthead, warmer headlines.'},
+  {name:'New Spirit', fam:"'new-spirit',serif", w:700, logo:"'new-spirit',serif", lw:700, ls:'-0.01em', note:'New Spirit throughout. Warm, soft serif. The most versatile option.'},
+  {name:'70s soul', fam:"'new-spirit',serif", w:700, logo:"'sunshine',sans-serif", lw:400, ls:'0', note:'Sunshine logo with New Spirit headers. Groovy and warm.'},
+  {name:'Classic Americana', fam:"'la-mericana',serif", w:700, logo:"'rl-aqva',sans-serif", lw:900, ls:'0', note:'RL Aqva logo with La Mericana headers. 70s phototype meets 60s American serif.'},
+  {name:'La Mericana', fam:"'la-mericana',serif", w:700, logo:"'la-mericana',serif", lw:700, ls:'0', note:'La Mericana throughout. Retro signage serif.'},
+  {name:'Gig poster', fam:"'paradise-point-variable',sans-serif", w:700, logo:"'canvas-inline',sans-serif", lw:500, ls:'0.02em', note:'Canvas Inline logo with Paradise Point headers. Vintage poster lettering, California-sign sans.'},
+  {name:'RL Aqva', fam:"'rl-aqva',sans-serif", w:900, logo:"'rl-aqva',sans-serif", lw:900, ls:'0', note:'RL Aqva throughout. Loud, cheerful, 70s.'},
+  {name:'Blazeface + New Spirit', fam:"'new-spirit',serif", w:700, logo:"'ohno-blazeface',sans-serif", lw:700, ls:'0', note:'Ohno Blazeface logo (also in your kit) with New Spirit headers.'},
+  {name:'JAF Lapture', fam:"'jaf-lapture-display',serif", w:700, logo:"'jaf-lapture-display',serif", lw:700, ls:'-0.01em', note:'JAF Lapture throughout (also in your kit). Sharp, bookish serif.'},
   {name:'IM Fell English', fam:"'IM Fell English',serif", w:400, logo:"'IM Fell English',serif", lw:400, ls:'-0.01em', note:'Free revival of 17th\u201318th-century English printing type, ink texture and all. Closest in spirit to Broadsheet.'},
   {name:'IM Fell + small caps logo', fam:"'IM Fell English',serif", w:400, logo:"'IM Fell English SC',serif", lw:400, ls:'0.02em', note:'Same headers, with the logo in old-style small caps, like a newspaper masthead.'},
   {name:'IM Fell Double Pica', fam:"'IM Fell Double Pica',serif", w:400, logo:"'IM Fell Double Pica',serif", lw:400, ls:'-0.01em', note:'A slightly sturdier member of the same historical family. A bit easier to read big.'},
   {name:'Libre Caslon Display', fam:"'Libre Caslon Display',serif", w:400, logo:"'Libre Caslon Display',serif", lw:400, ls:'-0.01em', note:'Caslon, the type of 18th-century newspapers, cleaned up. Elegant, high contrast.'},
   {name:'Libre Caslon Bold', fam:"'Libre Caslon Text',serif", w:700, logo:"'Libre Caslon Text',serif", lw:700, ls:'-0.02em', note:'Heavier Caslon. Feels like a bold newspaper headline.'},
-  {name:'Hand-painted + soft serif', fam:"'Fraunces',serif", w:600, logo:"'Permanent Marker',cursive", lw:400, ls:'0.01em', note:'Stand-ins for Moonblossom (logo) + New Spirit (headers). Brush-lettered logo with a warm, soft serif, the closest to Katie\'s painting.'},
-  {name:'Gig poster', fam:"'Fredoka',sans-serif", w:700, logo:"'Bungee Inline',sans-serif", lw:400, ls:'0.01em', note:'Stand-ins for Canvas Inline (logo) + Paradise Point (headers). Vintage inline poster lettering with a friendly California-sign sans.'},
-  {name:'70s soul', fam:"'Fraunces',serif", w:600, logo:"'Bagel Fat One',sans-serif", lw:400, ls:'0', note:'Stand-ins for Sunshine (logo) + New Spirit (headers). Fat, groovy logo with the soft serif.'},
-  {name:'Classic Americana', fam:"'Bitter',serif", w:700, logo:"'Righteous',sans-serif", lw:400, ls:'0.01em', note:'Stand-ins for RL Aqva (logo) + La Mericana (headers). 70s phototype logo with a sturdy American serif.'},
-  {name:'Soft serif throughout', fam:"'Fraunces',serif", w:600, logo:"'Fraunces',serif", lw:700, ls:'-0.01em', note:'Stand-in for New Spirit on everything. The cleanest, most versatile option.'},
 ];
 const f = document.getElementById('f'), opts = document.getElementById('opts'), note = document.getElementById('note');
 let cur = 1, edgeSrc = {};
 const FONTS_=0;
+const KIT='https://use.typekit.net/lkg1wbd.css';
 const FONTS='https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Permanent+Marker&family=Fredoka:wght@700&family=Bungee+Inline&family=Bagel+Fat+One&family=Bitter:wght@700&family=Righteous&family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=IM+Fell+Double+Pica:ital@0;1&family=Libre+Caslon+Display&family=Libre+Caslon+Text:wght@400;700&display=swap';
 function css(p){ if(!p.fam) return '';
   return `h1,h2,h3{font-family:${p.fam}!important;font-weight:${p.w}!important;letter-spacing:-0.01em!important}
@@ -44,13 +50,14 @@ h1{line-height:.95!important}
 [style*="Bowlby One"]{font-family:${p.logo}!important;font-weight:${p.lw}!important;letter-spacing:${p.ls}!important;font-size:22px!important;line-height:1!important}`}
 async function paint(){
   const p = P[cur], doc = f.contentDocument; if(!doc) return;
+  if(!doc.getElementById('tk')){const k=doc.createElement('link');k.id='tk';k.rel='stylesheet';k.href=KIT;doc.head.appendChild(k)}
   if(!doc.getElementById('palf')){const l=doc.createElement('link');l.id='palf';l.rel='stylesheet';l.href=FONTS;doc.head.appendChild(l)}
   let s = doc.getElementById('pal'); if(!s){s = doc.createElement('style'); s.id='pal'; doc.head.appendChild(s)}
   s.textContent = css(p);
   note.textContent = p.note;
   [...opts.children].forEach((b,i)=>b.setAttribute('aria-pressed', i===cur));
 }
-{const l=document.createElement('link');l.rel='stylesheet';l.href=FONTS;document.head.appendChild(l)}
+{const l=document.createElement('link');l.rel='stylesheet';l.href=FONTS;document.head.appendChild(l);const k=document.createElement('link');k.rel='stylesheet';k.href=KIT;document.head.appendChild(k)}
 P.forEach((p,i)=>{
   const b = document.createElement('button'); b.className='opt';
   b.innerHTML = `<span style="font-family:${p.fam||'Archivo'};font-size:16px;padding-left:8px">${p.name}</span>`;
