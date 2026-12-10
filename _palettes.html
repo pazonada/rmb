@@ -12,11 +12,17 @@ body{display:flex;flex-direction:column;font-family:'Archivo',sans-serif;backgro
 .opt[aria-pressed="true"]{border-color:#141414;box-shadow:0 0 0 1px #141414}
 .sw{display:flex}.sw i{width:18px;height:18px;border-radius:50%;border:2px solid #fff;margin-left:-6px}.sw i:first-child{margin-left:0}
 .note{flex-basis:100%;font:500 12px 'IBM Plex Mono',monospace;color:#6B675F;margin:2px 0 0}
+.hrow{flex-basis:100%;display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:4px}
+.hl{font:500 12px 'IBM Plex Mono',monospace;color:#6B675F;text-transform:uppercase;letter-spacing:.06em;margin-right:6px}
+.hopt{display:flex;align-items:center;gap:8px;border:1.5px solid #E2DDD4;background:#fff;border-radius:999px;padding:4px 12px 4px 4px;cursor:pointer;font:600 13px 'Archivo',sans-serif;color:#141414}
+.hopt i{width:16px;height:16px;border-radius:50%;display:block}
+.hopt[aria-pressed="true"]{border-color:#141414;box-shadow:0 0 0 1px #141414}
 iframe{flex:1;width:100%;border:0;background:#fff}
 </style>
 <div class="bar">
   <h1>Blue directions</h1>
   <div id="opts" style="display:contents"></div>
+  <div class="hrow"><span class="hl">Header color</span><div id="hopts" style="display:contents"></div></div>
   <p class="note" id="note"></p>
 </div>
 <iframe id="f" src="/"></iframe>
@@ -47,10 +53,22 @@ function css(p){return `
 .btn-secondary:hover{background:${p.d}!important;color:#FFFFFF!important}
 [style*="color: rgb(122, 34, 50)"]{color:${p.d}!important}
 .single-band{background-color:${p.t}!important}`}
+const H = [
+  {name:'Black', c:()=>'#141414'},
+  {name:'Match buttons', c:p=>p.a},
+  {name:'Match outlines', c:p=>p.d},
+  {name:'Navy', c:()=>'#1F3A5F'},
+  {name:'Maroon', c:()=>'#7A2232'},
+  {name:'Denim', c:()=>'#2F5D8A'},
+  {name:'Olive', c:()=>'#4A5523'},
+  {name:'Warm brown', c:()=>'#5A3A22'}
+];
+let curH = 0;
 async function paint(){
   const p = P[cur], doc = f.contentDocument; if(!doc) return;
   let s = doc.getElementById('pal'); if(!s){s = doc.createElement('style'); s.id='pal'; doc.head.appendChild(s)}
-  s.textContent = css(p);
+  const hc = H[curH].c(p);
+  s.textContent = css(p) + `\nh1,h2,h3,.song-letter{color:${hc}!important}`;
   for (const img of doc.querySelectorAll('img[src*="edge-"]')) {
     const key = img.dataset.orig || (img.dataset.orig = img.getAttribute('src'));
     if(!edgeSrc[key]) edgeSrc[key] = await fetch(key).then(r=>r.text());
@@ -58,11 +76,17 @@ async function paint(){
   }
   note.textContent = p.note;
   [...opts.children].forEach((b,i)=>b.setAttribute('aria-pressed', i===cur));
+  [...hopts.children].forEach((b,i)=>{b.setAttribute('aria-pressed', i===curH); b.querySelector('i').style.background=H[i].c(p)});
 }
 P.forEach((p,i)=>{
   const b = document.createElement('button'); b.className='opt';
   b.innerHTML = `<span class="sw"><i style="background:${p.a}"></i><i style="background:${p.d}"></i><i style="background:${p.t}"></i></span>${p.name}`;
   b.onclick = ()=>{cur=i; paint()}; opts.appendChild(b);
+});
+H.forEach((h,i)=>{
+  const b = document.createElement('button'); b.className='hopt';
+  b.innerHTML = `<i></i>${h.name}`;
+  b.onclick = ()=>{curH=i; paint()}; hopts.appendChild(b);
 });
 f.addEventListener('load', ()=>{ paint(); setTimeout(paint, 800); setTimeout(paint, 2500); });
 </script>
