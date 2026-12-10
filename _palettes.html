@@ -22,7 +22,8 @@ iframe{flex:1;width:100%;border:0;background:#fff}
 <iframe id="f" src="/"></iframe>
 <script>
 const P = [
-  {name:'Current (orange)', a:'#FF5B2E', on:'#141414', d:'#8E2F1D', t:'#FFE9DF', note:'What\'s live now, for comparison.'},
+  {name:'Live now (navy + maroon)', a:'#1F3A5F', on:'#FFFFFF', d:'#7A2232', t:'#F9F9F6', note:'What\'s on the site now: navy buttons, maroon logo and outlines, lined paper.'},
+  {name:'Old orange',  a:'#FF5B2E', on:'#141414', d:'#8E2F1D', t:'#FFE9DF', note:'The original orange version, for comparison.'},
   {name:'Denim', a:'#2F5D8A', on:'#FFFFFF', d:'#1F3F63', t:'#E4EDF6', note:'A worn-in, mid-tone blue. Relaxed and classic.'},
   {name:'Navy', a:'#1F3A5F', on:'#FFFFFF', d:'#1F3A5F', t:'#E6ECF3', note:'Deep and serious, almost ink. Very grounded.'},
   {name:'Slate', a:'#4A6788', on:'#FFFFFF', d:'#33475E', t:'#E8ECF0', note:'Gray-blue, like a stormy sky. Quiet and understated.'},
@@ -37,13 +38,15 @@ const P = [
   {name:'Slate + maroon', a:'#4A6788', on:'#FFFFFF', d:'#7A2232', t:'#E8ECF0', note:'Slate buttons and band, maroon logo and labels. Muted and warm-cool.'},
 ];
 const f = document.getElementById('f'), opts = document.getElementById('opts'), note = document.getElementById('note');
-let cur = 1, edgeSrc = {};
+let cur = 0, edgeSrc = {};
 function css(p){return `
-[style*="background: rgb(255, 91, 46)"]{background:${p.a}!important;color:${p.on}!important;border-color:${p.a}!important}
-[style*="background: rgb(255, 91, 46)"] *{color:${p.on}!important}
-[style*="color: rgb(255, 91, 46)"]{color:${p.a}!important}
-[style*="color: rgb(142, 47, 29)"]{color:${p.d}!important}
-[style*="background: rgb(255, 233, 223)"]{background:${p.t}!important}`}
+.btn-primary,[style*="background: rgb(31, 58, 95)"]{background:${p.a}!important;border-color:${p.a}!important;color:${p.on}!important}
+.btn-primary *,[style*="background: rgb(31, 58, 95)"] *{color:${p.on}!important}
+.btn-primary:hover{filter:brightness(.85)}
+.btn-secondary{color:${p.d}!important;border-color:${p.d}!important;background:#FFFFFF!important}
+.btn-secondary:hover{background:${p.d}!important;color:#FFFFFF!important}
+[style*="color: rgb(122, 34, 50)"]{color:${p.d}!important}
+.single-band{background-color:${p.t}!important}`}
 async function paint(){
   const p = P[cur], doc = f.contentDocument; if(!doc) return;
   let s = doc.getElementById('pal'); if(!s){s = doc.createElement('style'); s.id='pal'; doc.head.appendChild(s)}
