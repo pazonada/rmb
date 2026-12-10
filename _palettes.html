@@ -23,6 +23,8 @@ iframe{flex:1;width:100%;border:0;background:#fff}
   <h1>Blue directions</h1>
   <div id="opts" style="display:contents"></div>
   <div class="hrow"><span class="hl">Header color</span><div id="hopts" style="display:contents"></div></div>
+  <div class="hrow"><span class="hl">Color splash</span><div id="sopts" style="display:contents"></div></div>
+  <div class="hrow"><span class="hl">Splash color</span><div id="copts" style="display:contents"></div></div>
   <p class="note" id="note"></p>
 </div>
 <iframe id="f" src="/"></iframe>
@@ -64,17 +66,40 @@ const H = [
   {name:'Warm brown', c:()=>'#5A3A22'}
 ];
 let curH = 0;
+const C = [
+  {name:'Mustard', c:'#E3A82B'},
+  {name:'Teal', c:'#2C8C84'},
+  {name:'Coral', c:'#E2674A'},
+  {name:'Sky', c:'#7FA8D9'},
+  {name:'Sunflower', c:'#F2C94C'},
+  {name:'Olive', c:'#8A9A3B'}
+];
+let curC = 0;
+const svg = x => `url("data:image/svg+xml;charset=utf-8,${encodeURIComponent(x)}")`;
+const brush = c => svg(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 60' preserveAspectRatio='none'><path fill='${c}' d='M6 22 C40 10 90 14 140 12 C200 9 260 6 320 10 C352 12 380 8 396 16 C392 26 398 34 392 42 C350 50 300 46 250 50 C190 55 120 52 70 54 C40 56 18 52 4 46 C8 38 2 30 6 22 Z'/><path fill='${c}' opacity='.55' d='M20 18 C80 12 150 16 220 13 C290 10 350 14 390 20 L388 24 C320 20 250 20 180 22 C110 24 60 22 22 24 Z'/></svg>`);
+const squiggle = c => svg(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20' preserveAspectRatio='none'><path d='M3 12 C20 4 30 18 48 10 S78 4 96 12 S128 18 146 9 S180 5 197 11' fill='none' stroke='${c}' stroke-width='5' stroke-linecap='round'/></svg>`);
+const S = [
+  {name:'None', note:'', css:()=>''},
+  {name:'Brush swipe', note:'A loose paint stroke behind each section headline, like a highlighter made of paint.', css:c=>`h2,main h1{width:fit-content;background-image:${brush(c)};background-repeat:no-repeat;background-size:104% 48%;background-position:-2% 92%;padding:0 .12em}`},
+  {name:'Marker underline', note:'A hand-drawn squiggle under each headline.', css:c=>`h2,main h1{width:fit-content;background-image:${squiggle(c)};background-repeat:no-repeat;background-size:100% .28em;background-position:0 100%;padding-bottom:.22em}`},
+  {name:'Riso offset', note:'Headlines printed twice, slightly off-register, like a risograph gig poster.', css:c=>`h1,h2{text-shadow:.06em .06em 0 ${c}}`},
+  {name:'Tape on photos', note:'Strips of colored tape holding the prints to the page.', css:c=>`.bio-print figure,[alt="What's Inside single cover"]{position:relative}.bio-print figure::before,div:has(> img[alt="What's Inside single cover"])::before{content:"";position:absolute;z-index:3;top:-14px;left:50%;width:110px;height:30px;transform:translateX(-50%) rotate(-4deg);background:${c};opacity:.85;box-shadow:0 1px 2px rgba(0,0,0,.15)}div:has(> img[alt="What's Inside single cover"]){position:relative}`},
+  {name:'All of it', note:'Brush swipe + tape together, to see how far it can go.', css:c=>S[1].css(c)+S[4].css(c)}
+];
+let curS = 0;
 async function paint(){
   const p = P[cur], doc = f.contentDocument; if(!doc) return;
   let s = doc.getElementById('pal'); if(!s){s = doc.createElement('style'); s.id='pal'; doc.head.appendChild(s)}
   const hc = H[curH].c(p);
-  s.textContent = css(p) + `\nh1,h2,h3,.song-letter{color:${hc}!important}`;
+  s.textContent = css(p) + `\nh1,h2,h3,.song-letter{color:${hc}!important}\n` + S[curS].css(C[curC].c);
   for (const img of doc.querySelectorAll('img[src*="edge-"]')) {
     const key = img.dataset.orig || (img.dataset.orig = img.getAttribute('src'));
     if(!edgeSrc[key]) edgeSrc[key] = await fetch(key).then(r=>r.text());
     img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(edgeSrc[key].replaceAll('#FFE9DF', p.t));
   }
-  note.textContent = p.note;
+  note.textContent = p.note + (curS ? '  ·  Splash: ' + S[curS].note : '');
+  [...sopts.children].forEach((b,i)=>b.setAttribute('aria-pressed', i===curS));
+  [...copts.children].forEach((b,i)=>b.setAttribute('aria-pressed', i===curC));
   [...opts.children].forEach((b,i)=>b.setAttribute('aria-pressed', i===cur));
   [...hopts.children].forEach((b,i)=>{b.setAttribute('aria-pressed', i===curH); b.querySelector('i').style.background=H[i].c(p)});
 }
@@ -88,5 +113,7 @@ H.forEach((h,i)=>{
   b.innerHTML = `<i></i>${h.name}`;
   b.onclick = ()=>{curH=i; paint()}; hopts.appendChild(b);
 });
+S.forEach((x,i)=>{ const b=document.createElement('button'); b.className='hopt'; b.innerHTML=`<i style="display:none"></i>${x.name}`; b.style.paddingLeft='12px'; b.onclick=()=>{curS=i; paint()}; sopts.appendChild(b); });
+C.forEach((x,i)=>{ const b=document.createElement('button'); b.className='hopt'; b.innerHTML=`<i style="background:${x.c}"></i>${x.name}`; b.onclick=()=>{curC=i; if(!curS) curS=1; paint()}; copts.appendChild(b); });
 f.addEventListener('load', ()=>{ paint(); setTimeout(paint, 800); setTimeout(paint, 2500); });
 </script>
