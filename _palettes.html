@@ -30,7 +30,7 @@ iframe{flex:1;width:100%;border:0;background:#fff}
 <iframe id="f" src="/"></iframe>
 <script>
 const P = [
-  {name:'Live now (navy + maroon)', a:'#1F3A5F', on:'#FFFFFF', d:'#7A2232', t:'#F9F9F6', note:'What\'s on the site now: navy buttons, maroon logo and outlines, lined paper.'},
+  {name:'Live now (maroon)', a:'#7A2232', on:'#FFFFFF', d:'#7A2232', t:'#F9F9F6', note:'What\'s on the site now: maroon buttons (solid and outlined), maroon logo, lined paper.'},
   {name:'Old orange',  a:'#FF5B2E', on:'#141414', d:'#8E2F1D', t:'#FFE9DF', note:'The original orange version, for comparison.'},
   {name:'Denim', a:'#2F5D8A', on:'#FFFFFF', d:'#1F3F63', t:'#E4EDF6', note:'A worn-in, mid-tone blue. Relaxed and classic.'},
   {name:'Navy', a:'#1F3A5F', on:'#FFFFFF', d:'#1F3A5F', t:'#E6ECF3', note:'Deep and serious, almost ink. Very grounded.'},
@@ -48,9 +48,9 @@ const P = [
 const f = document.getElementById('f'), opts = document.getElementById('opts'), note = document.getElementById('note');
 let cur = 0, edgeSrc = {};
 function css(p){return `
-.btn-primary,[style*="background: rgb(31, 58, 95)"]{background:${p.a}!important;border-color:${p.a}!important;color:${p.on}!important}
-.btn-primary *,[style*="background: rgb(31, 58, 95)"] *{color:${p.on}!important}
-.btn-primary:hover{filter:brightness(.85)}
+.btn-primary,[style*="background: rgb(31, 58, 95)"],[style*="background: rgb(122, 34, 50)"]{background:${p.a}!important;border-color:${p.a}!important;color:${p.on}!important}
+.btn-primary *,[style*="background: rgb(31, 58, 95)"] *,[style*="background: rgb(122, 34, 50)"] *{color:${p.on}!important}
+.btn-primary:hover{background:#FFFFFF!important;color:${p.a}!important}
 .btn-secondary{color:${p.d}!important;border-color:${p.d}!important;background:#FFFFFF!important}
 .btn-secondary:hover{background:${p.d}!important;color:#FFFFFF!important}
 [style*="color: rgb(122, 34, 50)"]{color:${p.d}!important}
